@@ -1,35 +1,335 @@
-*,
-*::before,
-*::after {
+:root {
+  --bg: #e9edf1;
+  --pan: #f6f8fa;
+  --ink: #101c2a;
+  --mut: #5b6877;
+  --line: #cdd5dd;
+  --acc: #0b6b73;
+  --hl: rgba(11, 107, 115, 0.14);
+  box-sizing: border-box;
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0e141b;
+    --pan: #151d27;
+    --ink: #e6ebf0;
+    --mut: #93a1b1;
+    --line: #2a3644;
+    --acc: #4cc2cb;
+    --hl: rgba(76, 194, 203, 0.18);
+  }
+}
+
+:root[data-theme="dark"] {
+  --bg: #0e141b;
+  --pan: #151d27;
+  --ink: #e6ebf0;
+  --mut: #93a1b1;
+  --line: #2a3644;
+  --acc: #4cc2cb;
+  --hl: rgba(76, 194, 203, 0.18);
+}
+
+html {
+  scroll-padding-top: env(safe-area-inset-top, 0px);
+}
+
+* {
   box-sizing: border-box;
 }
 
 body {
   margin: 0;
-  font-family: Georgia, "Times New Roman", serif;
-  color: #1a1a1a;
-  background: #f7f5f2;
-  line-height: 1.5;
+  background: var(--bg);
+  color: var(--ink);
+  font: 14px/1.45 "IBM Plex Sans", system-ui, sans-serif;
 }
 
-main {
-  max-width: 960px;
+.wrap {
+  max-width: 1240px;
   margin: 0 auto;
-  padding: 2rem 1.25rem;
+  padding: 20px 16px 40px;
 }
 
 h1 {
-  margin: 0 0 0.5rem;
-  font-size: 1.75rem;
-  font-weight: 600;
+  font: 700 clamp(26px, 4vw, 40px) / 1.1 "Newsreader", Georgia, serif;
+  margin: 0 0 6px;
+  letter-spacing: -0.01em;
 }
 
-#chart {
-  margin-top: 1.5rem;
+h2 {
+  font: 600 16px / 1.2 "Newsreader", Georgia, serif;
+  margin: 0;
 }
 
-#chart svg {
+.sub {
+  color: var(--mut);
+  max-width: 70ch;
+  margin: 0;
+}
+
+.mock {
+  display: inline-block;
+  margin: 10px 0 0;
+  padding: 3px 9px;
+  border: 1px dashed var(--acc);
+  color: var(--acc);
+  border-radius: 3px;
+  font-size: 12px;
+}
+
+.intro {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr) auto;
+  gap: 16px;
+  align-items: start;
+  margin: 16px 0;
+  padding: 14px 16px;
+  border-left: 4px solid var(--acc);
+  background: var(--pan);
+}
+
+.intro b {
   display: block;
-  max-width: 100%;
+  margin-bottom: 2px;
+}
+
+.intro p {
+  margin: 0;
+  color: var(--mut);
+  font-size: 13px;
+}
+
+.bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px 22px;
+  align-items: center;
+  padding: 12px 0;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  margin: 14px 0;
+}
+
+.grp {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.grp > span {
+  color: var(--mut);
+  font-size: 13px;
+}
+
+.seg {
+  display: inline-flex;
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  overflow: hidden;
+}
+
+button {
+  font: inherit;
+  color: var(--ink);
+  background: var(--pan);
+  border: 0;
+  padding: 5px 11px;
+  cursor: pointer;
+}
+
+.seg button + button {
+  border-left: 1px solid var(--line);
+}
+
+button.on {
+  background: var(--acc);
+  color: var(--bg);
+}
+
+button:focus-visible,
+input:focus-visible {
+  outline: 2px solid var(--acc);
+  outline-offset: 2px;
+}
+
+.reset {
+  border: 1px solid var(--line);
+  border-radius: 5px;
+}
+
+input[type="range"] {
+  width: 200px;
+  accent-color: var(--acc);
+}
+
+.yr {
+  font: 700 20px "Newsreader", Georgia, serif;
+  min-width: 3ch;
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0 0 14px;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 3px 10px;
+  font-size: 12.5px;
+}
+
+.chip i {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+.chip.on {
+  border-color: var(--ink);
+  background: var(--hl);
+}
+
+.chip.off {
+  opacity: 0.4;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+  gap: 18px;
+}
+
+.pan {
+  background: var(--pan);
+  padding: 14px;
+  border-radius: 4px;
+  min-width: 0;
+}
+
+.pan header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px;
+  margin-bottom: 6px;
+  flex-wrap: wrap;
+}
+
+.pan header small {
+  color: var(--mut);
+}
+
+svg {
+  width: 100%;
   height: auto;
+  display: block;
+}
+
+.axis text {
+  fill: var(--mut);
+  font-size: 11px;
+}
+
+.axis path,
+.axis line {
+  stroke: var(--line);
+}
+
+.grid line {
+  stroke: var(--line);
+  stroke-opacity: 0.6;
+}
+
+.tl text {
+  font-size: 10.5px;
+  fill: var(--ink);
+}
+
+.lane {
+  fill: var(--mut);
+  font-size: 11px;
+}
+
+#tip {
+  position: fixed;
+  display: none;
+  pointer-events: none;
+  background: var(--ink);
+  color: var(--bg);
+  padding: 7px 10px;
+  border-radius: 4px;
+  font-size: 12px;
+  z-index: 9;
+  max-width: 260px;
+}
+
+#tip i {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  margin-right: 5px;
+}
+
+#detail {
+  margin-top: 18px;
+}
+
+#detail h3 {
+  font: 700 20px "Newsreader", Georgia, serif;
+  margin: 0 0 2px;
+}
+
+.meta {
+  color: var(--mut);
+  font-size: 12.5px;
+  margin-bottom: 8px;
+}
+
+table {
+  border-collapse: collapse;
+  width: 100%;
+  max-width: 640px;
+  margin: 8px 0;
+}
+
+th,
+td {
+  text-align: left;
+  padding: 4px 10px 4px 0;
+  border-bottom: 1px solid var(--line);
+  font-size: 13px;
+}
+
+th {
+  color: var(--mut);
+  font-weight: 500;
+}
+
+.note {
+  color: var(--mut);
+  font-size: 12.5px;
+  margin: 6px 0 0;
+}
+
+@media (max-width: 860px) {
+  .row {
+    grid-template-columns: 1fr;
+  }
+
+  .intro {
+    grid-template-columns: 1fr;
+  }
 }

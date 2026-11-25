@@ -1,18 +1,128 @@
 <!DOCTYPE html>
 <html lang="en">
   <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Stock Labor Analysis</title>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <title>The Price of Progress</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500;6..72,700&family=IBM+Plex+Sans:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
     <link rel="stylesheet" href="css/style.css" />
     <script src="https://cdn.jsdelivr.net/npm/d3@7"></script>
   </head>
   <body>
-    <main>
-      <h1>Stock Labor Analysis</h1>
-      <p>Plain HTML + D3 starter.</p>
-      <div id="chart"></div>
-    </main>
+    <div class="wrap">
+      <h1>The Price of Progress</h1>
+      <p class="sub">
+        How corporate wealth, employment and wages have moved across American
+        sectors — and which technological and economic events sit alongside
+        those shifts.
+      </p>
+      <span class="mock"
+        >Mock-up: all numbers are invented for layout testing, not real S&amp;P
+        500 or BLS data</span
+      >
+
+      <div class="intro" id="intro">
+        <div>
+          <b>1 · Where the value sits</b>
+          <p>
+            The treemap sizes each sector by its share of S&amp;P 500 market
+            capitalization in the chosen year.
+          </p>
+        </div>
+        <div>
+          <b>2 · What workers got</b>
+          <p>
+            The line chart follows employment and pay in the matching industry,
+            as values or change since 1995.
+          </p>
+        </div>
+        <div>
+          <b>3 · What happened then</b>
+          <p>
+            The timeline lists events. Select one to mark its years and see the
+            before and after.
+          </p>
+        </div>
+        <button class="reset" id="go" type="button">Start exploring</button>
+      </div>
+
+      <div class="bar">
+        <div class="grp">
+          <span>Year</span>
+          <input
+            type="range"
+            id="yr"
+            min="1995"
+            max="2025"
+            value="2025"
+            aria-label="Year"
+          />
+          <span class="yr" id="yrv">2025</span>
+        </div>
+        <div class="grp">
+          <span>Labor indicator</span>
+          <div class="seg" id="indSeg"></div>
+        </div>
+        <div class="grp">
+          <span>Values</span>
+          <div class="seg" id="modeSeg"></div>
+        </div>
+        <div class="grp">
+          <span>Events</span>
+          <div id="catChips" class="chips" style="margin: 0"></div>
+        </div>
+        <button class="reset" id="reset" type="button">Reset</button>
+      </div>
+
+      <div class="chips" id="secChips" aria-label="Sector selector"></div>
+
+      <div class="row">
+        <section class="pan">
+          <header>
+            <h2>Corporate wealth by sector</h2>
+            <small id="treeNote"></small>
+          </header>
+          <svg id="tree" aria-label="Sector market-cap treemap"></svg>
+          <p class="note">
+            Area = share of total S&amp;P 500 market cap. Click a sector to
+            filter the other views.
+          </p>
+        </section>
+        <section class="pan">
+          <header>
+            <h2 id="labTitle">Labor market</h2>
+            <small id="labNote"></small>
+          </header>
+          <svg id="lab" aria-label="Labor market line chart"></svg>
+          <p class="note" id="mapNote">
+            Each sector is paired with one broad BLS industry — an
+            approximation, not an exact match.
+          </p>
+        </section>
+      </div>
+
+      <section class="pan" style="margin-top: 18px">
+        <header>
+          <h2>Historical checkpoints</h2>
+          <small
+            >Select a marker. Presence on the timeline does not imply
+            cause.</small
+          >
+        </header>
+        <svg id="tl" aria-label="Historical event timeline"></svg>
+        <div id="detail"></div>
+      </section>
+    </div>
+
+    <div id="tip" role="tooltip"></div>
     <script src="js/main.js"></script>
   </body>
 </html>
