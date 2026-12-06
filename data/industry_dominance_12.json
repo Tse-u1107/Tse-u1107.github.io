@@ -1,0 +1,628 @@
+{
+  "source": "Ken French industry portfolios",
+  "industries_n": 12,
+  "method": "number_of_firms * average_firm_size (December snapshot)",
+  "total_unit": "millions of dollars",
+  "industries": [
+    {
+      "k": "NoDur",
+      "n": "Consumer NonDurables",
+      "s": "NoDur"
+    },
+    {
+      "k": "Durbl",
+      "n": "Consumer Durables",
+      "s": "Durbl"
+    },
+    {
+      "k": "Manuf",
+      "n": "Manufacturing",
+      "s": "Manuf"
+    },
+    {
+      "k": "Enrgy",
+      "n": "Energy",
+      "s": "Enrgy"
+    },
+    {
+      "k": "Chems",
+      "n": "Chemicals",
+      "s": "Chems"
+    },
+    {
+      "k": "BusEq",
+      "n": "Business Equipment",
+      "s": "BusEq"
+    },
+    {
+      "k": "Telcm",
+      "n": "Telecom",
+      "s": "Telcm"
+    },
+    {
+      "k": "Utils",
+      "n": "Utilities",
+      "s": "Utils"
+    },
+    {
+      "k": "Shops",
+      "n": "Wholesale/Retail",
+      "s": "Shops"
+    },
+    {
+      "k": "Hlth",
+      "n": "Healthcare",
+      "s": "Hlth"
+    },
+    {
+      "k": "Money",
+      "n": "Finance",
+      "s": "Money"
+    },
+    {
+      "k": "Other",
+      "n": "Other",
+      "s": "Other"
+    }
+  ],
+  "years": {
+    "1995": {
+      "date": "199512",
+      "total": 6067627.22,
+      "shares": {
+        "NoDur": 8.6235,
+        "Durbl": 3.3432,
+        "Manuf": 11.242,
+        "Enrgy": 5.7217,
+        "Chems": 4.513,
+        "BusEq": 13.5625,
+        "Telcm": 7.9882,
+        "Utils": 5.0473,
+        "Shops": 7.8608,
+        "Hlth": 9.0934,
+        "Money": 16.9163,
+        "Other": 6.0882
+      }
+    },
+    "1996": {
+      "date": "199612",
+      "total": 7695398.66,
+      "shares": {
+        "NoDur": 8.2808,
+        "Durbl": 3.1889,
+        "Manuf": 11.5089,
+        "Enrgy": 6.0615,
+        "Chems": 4.3678,
+        "BusEq": 14.9225,
+        "Telcm": 6.0533,
+        "Utils": 4.264,
+        "Shops": 7.4656,
+        "Hlth": 9.746,
+        "Money": 17.8651,
+        "Other": 6.2755
+      }
+    },
+    "1997": {
+      "date": "199712",
+      "total": 9603495.75,
+      "shares": {
+        "NoDur": 8.267,
+        "Durbl": 2.5917,
+        "Manuf": 11.0311,
+        "Enrgy": 6.0028,
+        "Chems": 4.1604,
+        "BusEq": 14.9431,
+        "Telcm": 6.4961,
+        "Utils": 3.6664,
+        "Shops": 7.8254,
+        "Hlth": 9.9722,
+        "Money": 18.954,
+        "Other": 6.0897
+      }
+    },
+    "1998": {
+      "date": "199812",
+      "total": 11263341.15,
+      "shares": {
+        "NoDur": 7.8811,
+        "Durbl": 2.0082,
+        "Manuf": 9.5424,
+        "Enrgy": 4.9228,
+        "Chems": 3.6159,
+        "BusEq": 18.0398,
+        "Telcm": 7.7608,
+        "Utils": 3.6969,
+        "Shops": 8.7862,
+        "Hlth": 11.4669,
+        "Money": 17.0356,
+        "Other": 5.2433
+      }
+    },
+    "1999": {
+      "date": "199912",
+      "total": 13824535.36,
+      "shares": {
+        "NoDur": 5.4584,
+        "Durbl": 1.5394,
+        "Manuf": 8.648,
+        "Enrgy": 4.15,
+        "Chems": 3.1302,
+        "BusEq": 26.9808,
+        "Telcm": 9.0824,
+        "Utils": 2.4894,
+        "Shops": 8.0935,
+        "Hlth": 9.8983,
+        "Money": 15.9807,
+        "Other": 4.549
+      }
+    },
+    "2000": {
+      "date": "200012",
+      "total": 13777714.31,
+      "shares": {
+        "NoDur": 5.0915,
+        "Durbl": 1.2473,
+        "Manuf": 5.5727,
+        "Enrgy": 4.3039,
+        "Chems": 2.8483,
+        "BusEq": 24.898,
+        "Telcm": 6.8006,
+        "Utils": 2.9417,
+        "Shops": 7.351,
+        "Hlth": 12.5777,
+        "Money": 17.9419,
+        "Other": 8.4254
+      }
+    },
+    "2001": {
+      "date": "200112",
+      "total": 12207011.07,
+      "shares": {
+        "NoDur": 5.6497,
+        "Durbl": 1.3033,
+        "Manuf": 5.9339,
+        "Enrgy": 4.0853,
+        "Chems": 2.7617,
+        "BusEq": 20.7062,
+        "Telcm": 6.9604,
+        "Utils": 3.0753,
+        "Shops": 8.7196,
+        "Hlth": 14.0142,
+        "Money": 19.6193,
+        "Other": 7.171
+      }
+    },
+    "2002": {
+      "date": "200212",
+      "total": 10397043.27,
+      "shares": {
+        "NoDur": 6.5606,
+        "Durbl": 1.3392,
+        "Manuf": 6.466,
+        "Enrgy": 4.6225,
+        "Chems": 3.1947,
+        "BusEq": 16.8339,
+        "Telcm": 6.3919,
+        "Utils": 2.732,
+        "Shops": 9.1561,
+        "Hlth": 12.8154,
+        "Money": 22.0904,
+        "Other": 7.7971
+      }
+    },
+    "2003": {
+      "date": "200312",
+      "total": 12185579.09,
+      "shares": {
+        "NoDur": 6.0914,
+        "Durbl": 1.2303,
+        "Manuf": 6.6659,
+        "Enrgy": 4.5565,
+        "Chems": 3.0459,
+        "BusEq": 18.144,
+        "Telcm": 5.7084,
+        "Utils": 2.869,
+        "Shops": 9.3135,
+        "Hlth": 11.8657,
+        "Money": 22.182,
+        "Other": 8.3273
+      }
+    },
+    "2004": {
+      "date": "200412",
+      "total": 13537665.47,
+      "shares": {
+        "NoDur": 5.852,
+        "Durbl": 1.32,
+        "Manuf": 7.2275,
+        "Enrgy": 6.1153,
+        "Chems": 3.2019,
+        "BusEq": 17.0438,
+        "Telcm": 5.5873,
+        "Utils": 3.3229,
+        "Shops": 8.9533,
+        "Hlth": 10.7015,
+        "Money": 20.5423,
+        "Other": 10.1322
+      }
+    },
+    "2005": {
+      "date": "200512",
+      "total": 14628888.59,
+      "shares": {
+        "NoDur": 5.7777,
+        "Durbl": 1.0474,
+        "Manuf": 6.5762,
+        "Enrgy": 7.0193,
+        "Chems": 3.1204,
+        "BusEq": 16.8108,
+        "Telcm": 4.4935,
+        "Utils": 3.5332,
+        "Shops": 8.9552,
+        "Hlth": 10.526,
+        "Money": 21.4376,
+        "Other": 10.7027
+      }
+    },
+    "2006": {
+      "date": "200612",
+      "total": 16281465.29,
+      "shares": {
+        "NoDur": 5.7242,
+        "Durbl": 1.1424,
+        "Manuf": 7.1843,
+        "Enrgy": 7.6366,
+        "Chems": 3.3051,
+        "BusEq": 16.0539,
+        "Telcm": 5.1222,
+        "Utils": 3.8617,
+        "Shops": 8.5076,
+        "Hlth": 9.9624,
+        "Money": 20.8078,
+        "Other": 10.6917
+      }
+    },
+    "2007": {
+      "date": "200712",
+      "total": 16656098.31,
+      "shares": {
+        "NoDur": 6.166,
+        "Durbl": 1.0356,
+        "Manuf": 7.8058,
+        "Enrgy": 8.7063,
+        "Chems": 3.8103,
+        "BusEq": 16.9393,
+        "Telcm": 5.5951,
+        "Utils": 4.0131,
+        "Shops": 7.7764,
+        "Hlth": 9.9135,
+        "Money": 17.8918,
+        "Other": 10.3468
+      }
+    },
+    "2008": {
+      "date": "200812",
+      "total": 9813444.9,
+      "shares": {
+        "NoDur": 6.9313,
+        "Durbl": 0.6927,
+        "Manuf": 6.7347,
+        "Enrgy": 10.7984,
+        "Chems": 4.3608,
+        "BusEq": 15.8803,
+        "Telcm": 5.7417,
+        "Utils": 4.7857,
+        "Shops": 8.8201,
+        "Hlth": 11.946,
+        "Money": 13.9998,
+        "Other": 9.3086
+      }
+    },
+    "2009": {
+      "date": "200912",
+      "total": 11926661.72,
+      "shares": {
+        "NoDur": 6.6564,
+        "Durbl": 1.029,
+        "Manuf": 7.385,
+        "Enrgy": 9.415,
+        "Chems": 4.1382,
+        "BusEq": 19.4457,
+        "Telcm": 5.1784,
+        "Utils": 4.0545,
+        "Shops": 9.3898,
+        "Hlth": 9.8406,
+        "Money": 14.4091,
+        "Other": 9.0582
+      }
+    },
+    "2010": {
+      "date": "201012",
+      "total": 13460393.82,
+      "shares": {
+        "NoDur": 6.6668,
+        "Durbl": 1.2892,
+        "Manuf": 8.2706,
+        "Enrgy": 8.8682,
+        "Chems": 3.9989,
+        "BusEq": 19.5487,
+        "Telcm": 5.4677,
+        "Utils": 3.9109,
+        "Shops": 9.4796,
+        "Hlth": 9.0338,
+        "Money": 14.1302,
+        "Other": 9.3355
+      }
+    },
+    "2011": {
+      "date": "201112",
+      "total": 14067672.94,
+      "shares": {
+        "NoDur": 7.083,
+        "Durbl": 1.3102,
+        "Manuf": 8.0053,
+        "Enrgy": 9.5715,
+        "Chems": 3.9024,
+        "BusEq": 19.3506,
+        "Telcm": 5.4056,
+        "Utils": 4.498,
+        "Shops": 9.7576,
+        "Hlth": 9.2986,
+        "Money": 13.0021,
+        "Other": 8.8148
+      }
+    },
+    "2012": {
+      "date": "201212",
+      "total": 15578437.64,
+      "shares": {
+        "NoDur": 7.1491,
+        "Durbl": 1.3425,
+        "Manuf": 7.1617,
+        "Enrgy": 8.4238,
+        "Chems": 3.8988,
+        "BusEq": 19.5123,
+        "Telcm": 5.8964,
+        "Utils": 3.8289,
+        "Shops": 9.9074,
+        "Hlth": 9.8646,
+        "Money": 14.2423,
+        "Other": 8.7721
+      }
+    },
+    "2013": {
+      "date": "201312",
+      "total": 20042896.45,
+      "shares": {
+        "NoDur": 6.2634,
+        "Durbl": 1.5891,
+        "Manuf": 7.4513,
+        "Enrgy": 7.7603,
+        "Chems": 3.8175,
+        "BusEq": 19.0237,
+        "Telcm": 5.4332,
+        "Utils": 3.5146,
+        "Shops": 9.925,
+        "Hlth": 10.4702,
+        "Money": 15.6715,
+        "Other": 9.0803
+      }
+    },
+    "2014": {
+      "date": "201412",
+      "total": 22523465.77,
+      "shares": {
+        "NoDur": 6.3741,
+        "Durbl": 1.5735,
+        "Manuf": 6.97,
+        "Enrgy": 6.1592,
+        "Chems": 3.6537,
+        "BusEq": 20.3843,
+        "Telcm": 5.5874,
+        "Utils": 3.7353,
+        "Shops": 10.2291,
+        "Hlth": 11.1836,
+        "Money": 15.0068,
+        "Other": 9.143
+      }
+    },
+    "2015": {
+      "date": "201512",
+      "total": 22008992.28,
+      "shares": {
+        "NoDur": 6.308,
+        "Durbl": 1.4657,
+        "Manuf": 6.4311,
+        "Enrgy": 5.4748,
+        "Chems": 3.4223,
+        "BusEq": 21.397,
+        "Telcm": 5.3189,
+        "Utils": 3.5334,
+        "Shops": 10.9652,
+        "Hlth": 10.7811,
+        "Money": 16.0262,
+        "Other": 8.8762
+      }
+    },
+    "2016": {
+      "date": "201612",
+      "total": 22718658.36,
+      "shares": {
+        "NoDur": 6.565,
+        "Durbl": 1.3876,
+        "Manuf": 6.4303,
+        "Enrgy": 5.8564,
+        "Chems": 3.4447,
+        "BusEq": 20.9624,
+        "Telcm": 5.5757,
+        "Utils": 3.7099,
+        "Shops": 10.3473,
+        "Hlth": 9.7685,
+        "Money": 16.5613,
+        "Other": 9.3909
+      }
+    },
+    "2017": {
+      "date": "201712",
+      "total": 26772980.3,
+      "shares": {
+        "NoDur": 5.6623,
+        "Durbl": 1.4646,
+        "Manuf": 6.8441,
+        "Enrgy": 4.9287,
+        "Chems": 2.8721,
+        "BusEq": 23.3183,
+        "Telcm": 4.6144,
+        "Utils": 3.6329,
+        "Shops": 9.8477,
+        "Hlth": 9.9196,
+        "Money": 17.2232,
+        "Other": 9.6721
+      }
+    },
+    "2018": {
+      "date": "201812",
+      "total": 27624949.22,
+      "shares": {
+        "NoDur": 4.8661,
+        "Durbl": 1.231,
+        "Manuf": 6.0462,
+        "Enrgy": 4.5576,
+        "Chems": 3.0546,
+        "BusEq": 24.724,
+        "Telcm": 4.6028,
+        "Utils": 3.5428,
+        "Shops": 10.8166,
+        "Hlth": 10.6913,
+        "Money": 16.4236,
+        "Other": 9.4434
+      }
+    },
+    "2019": {
+      "date": "201912",
+      "total": 30556532.98,
+      "shares": {
+        "NoDur": 4.679,
+        "Durbl": 1.1776,
+        "Manuf": 5.9893,
+        "Enrgy": 3.4393,
+        "Chems": 2.8811,
+        "BusEq": 27.286,
+        "Telcm": 4.5849,
+        "Utils": 3.6322,
+        "Shops": 10.6634,
+        "Hlth": 9.9166,
+        "Money": 16.3228,
+        "Other": 9.4279
+      }
+    },
+    "2020": {
+      "date": "202012",
+      "total": 36590403.4,
+      "shares": {
+        "NoDur": 4.1226,
+        "Durbl": 2.3789,
+        "Manuf": 5.5547,
+        "Enrgy": 1.8276,
+        "Chems": 2.8408,
+        "BusEq": 32.7195,
+        "Telcm": 3.9357,
+        "Utils": 2.9597,
+        "Shops": 11.957,
+        "Hlth": 9.8504,
+        "Money": 12.6133,
+        "Other": 9.2398
+      }
+    },
+    "2021": {
+      "date": "202112",
+      "total": 46855626.17,
+      "shares": {
+        "NoDur": 3.4729,
+        "Durbl": 3.3277,
+        "Manuf": 5.3304,
+        "Enrgy": 2.386,
+        "Chems": 2.4644,
+        "BusEq": 35.36,
+        "Telcm": 2.8379,
+        "Utils": 2.547,
+        "Shops": 11.1055,
+        "Hlth": 8.818,
+        "Money": 13.2293,
+        "Other": 9.1209
+      }
+    },
+    "2022": {
+      "date": "202212",
+      "total": 40609132.57,
+      "shares": {
+        "NoDur": 4.3222,
+        "Durbl": 2.3676,
+        "Manuf": 5.6783,
+        "Enrgy": 4.6566,
+        "Chems": 2.6433,
+        "BusEq": 29.9625,
+        "Telcm": 2.6358,
+        "Utils": 3.2035,
+        "Shops": 10.0564,
+        "Hlth": 10.5307,
+        "Money": 14.6674,
+        "Other": 9.2757
+      }
+    },
+    "2023": {
+      "date": "202312",
+      "total": 44402771.66,
+      "shares": {
+        "NoDur": 3.5299,
+        "Durbl": 2.4014,
+        "Manuf": 5.4652,
+        "Enrgy": 3.6946,
+        "Chems": 2.2903,
+        "BusEq": 36.1847,
+        "Telcm": 2.2721,
+        "Utils": 2.6882,
+        "Shops": 10.2408,
+        "Hlth": 9.0755,
+        "Money": 13.011,
+        "Other": 9.1461
+      }
+    },
+    "2024": {
+      "date": "202412",
+      "total": 58717967.64,
+      "shares": {
+        "NoDur": 2.8825,
+        "Durbl": 2.5072,
+        "Manuf": 4.9046,
+        "Enrgy": 2.9003,
+        "Chems": 2.0338,
+        "BusEq": 37.5814,
+        "Telcm": 2.0901,
+        "Utils": 2.8351,
+        "Shops": 10.903,
+        "Hlth": 7.9617,
+        "Money": 12.9591,
+        "Other": 10.4412
+      }
+    },
+    "2025": {
+      "date": "202512",
+      "total": 65740149.31,
+      "shares": {
+        "NoDur": 2.4977,
+        "Durbl": 2.6887,
+        "Manuf": 5.3526,
+        "Enrgy": 2.449,
+        "Chems": 1.4972,
+        "BusEq": 42.2556,
+        "Telcm": 1.6864,
+        "Utils": 2.6698,
+        "Shops": 10.2466,
+        "Hlth": 8.2162,
+        "Money": 11.5831,
+        "Other": 8.8572
+      }
+    }
+  }
+}

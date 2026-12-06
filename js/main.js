@@ -1,192 +1,114 @@
 (function () {
   const Y0 = 1995;
   const Y1 = 2025;
-  const AY = [1995, 2005, 2015, 2025];
+  const DOMINANCE_URL = "data/industry_dominance_49.json";
+  const LABOR_URL = "data/bls/processed/labor_data.json";
+  const SUB_TIP_LIMIT = 8;
+  // Shared time axis so the labor chart and timeline line up when stacked.
+  const TIME_W = 1200;
+  const TIME_M = { l: 100, r: 40 };
 
-  // k key, n name, s short, ind BLS industry, c color,
-  // a = share anchors (%) at AY, e=[employment M, growth/yr],
-  // w=[hourly $, growth/yr], h weekly hours, x recession sensitivity
-  const S = [
-    {
-      k: "IT",
-      n: "Information Technology",
-      s: "Info Tech",
-      ind: "Information",
-      c: "#2f6fdb",
-      a: [10, 14, 19, 33],
-      e: [2.7, 0.002],
-      w: [18, 0.036],
-      h: 36,
-      x: 1,
-    },
-    {
-      k: "HC",
-      n: "Health Care",
-      s: "Health Care",
-      ind: "Health care",
-      c: "#d0457a",
-      a: [11, 13, 14, 10],
-      e: [11, 0.027],
-      w: [14.5, 0.028],
-      h: 33,
-      x: 0.3,
-    },
-    {
-      k: "FN",
-      n: "Financials",
-      s: "Financials",
-      ind: "Financial activities",
-      c: "#2a9d8f",
-      a: [12, 20, 15, 14],
-      e: [6.8, 0.004],
-      w: [14, 0.034],
-      h: 36,
-      x: 1,
-    },
-    {
-      k: "CM",
-      n: "Communication Services",
-      s: "Comm. Svcs",
-      ind: "Telecom and media",
-      c: "#8e5bd6",
-      a: [11, 9, 10, 10],
-      e: [1.3, -0.012],
-      w: [17, 0.029],
-      h: 36,
-      x: 1,
-    },
-    {
-      k: "CD",
-      n: "Consumer Discretionary",
-      s: "Cons. Disc.",
-      ind: "Retail and leisure",
-      c: "#e07b1f",
-      a: [11, 10, 11, 11],
-      e: [17, 0.006],
-      w: [9, 0.03],
-      h: 30,
-      x: 1.3,
-    },
-    {
-      k: "IN",
-      n: "Industrials",
-      s: "Industrials",
-      ind: "Manufacturing",
-      c: "#5f7087",
-      a: [11, 10, 9, 8],
-      e: [17, -0.012],
-      w: [15, 0.03],
-      h: 41,
-      x: 1.6,
-    },
-    {
-      k: "CS",
-      n: "Consumer Staples",
-      s: "Cons. Staples",
-      ind: "Food and grocery",
-      c: "#4e9f3d",
-      a: [12, 9, 8, 6],
-      e: [3.2, 0.004],
-      w: [11, 0.03],
-      h: 34,
-      x: 0.5,
-    },
-    {
-      k: "EN",
-      n: "Energy",
-      s: "Energy",
-      ind: "Mining and logging",
-      c: "#9a6b3a",
-      a: [8, 9, 6, 3],
-      e: [0.6, 0.005],
-      w: [18, 0.031],
-      h: 44,
-      x: 2,
-    },
-    {
-      k: "UT",
-      n: "Utilities",
-      s: "Utilities",
-      ind: "Utilities",
-      c: "#b8860b",
-      a: [7, 3, 3, 2],
-      e: [0.6, -0.005],
-      w: [24, 0.031],
-      h: 42,
-      x: 0.3,
-    },
-    {
-      k: "RE",
-      n: "Real Estate",
-      s: "Real Estate",
-      ind: "Real estate",
-      c: "#17a2b8",
-      a: [1, 1, 2, 2],
-      e: [1.4, 0.008],
-      w: [14, 0.031],
-      h: 35,
-      x: 1.2,
-    },
-    {
-      k: "MT",
-      n: "Materials",
-      s: "Materials",
-      ind: "Chemicals and materials",
-      c: "#a34c4c",
-      a: [6, 2, 3, 1],
-      e: [1, -0.008],
-      w: [17, 0.03],
-      h: 42,
-      x: 1.5,
-    },
+  // Stable palette for up to 49 industries (cycles if needed).
+  const COLORS = [
+    "#2f6fdb",
+    "#d0457a",
+    "#2a9d8f",
+    "#8e5bd6",
+    "#e07b1f",
+    "#5f7087",
+    "#4e9f3d",
+    "#9a6b3a",
+    "#b8860b",
+    "#17a2b8",
+    "#a34c4c",
+    "#6b7280",
+    "#2563eb",
+    "#db2777",
+    "#059669",
+    "#7c3aed",
+    "#ea580c",
+    "#475569",
+    "#65a30d",
+    "#a16207",
+    "#0891b2",
+    "#be123c",
+    "#4338ca",
+    "#c026d3",
+    "#0d9488",
+    "#ca8a04",
+    "#dc2626",
+    "#0284c7",
+    "#9333ea",
+    "#16a34a",
+    "#b45309",
+    "#4f46e5",
+    "#e11d48",
+    "#0f766e",
+    "#7e22ce",
+    "#c2410c",
+    "#1d4ed8",
+    "#a21caf",
+    "#15803d",
+    "#92400e",
+    "#0369a1",
+    "#9f1239",
+    "#5b21b6",
+    "#b91c1c",
+    "#047857",
+    "#6d28d9",
+    "#9a3412",
+    "#1e40af",
+    "#86198f",
   ];
 
-  const SK = Object.fromEntries(S.map((s) => [s.k, s]));
+  let S = [];
+  let SK = {};
 
+  // Event sector tags use Ken French 49 short codes.
   const EV = [
     {
       id: "netscape",
       n: "Netscape IPO",
       y0: 1995,
       y1: 1995,
-      d: "August 1995",
+      d: "August 9, 1995",
       cat: "Technology",
-      sec: ["IT", "CM"],
-      txt: "The browser company’s public offering marks the start of the commercial web.",
-      src: "SEC EDGAR filings (placeholder)",
+      sec: ["Softw", "Hardw", "Telcm"],
+      txt: "Netscape’s first trading day became a visible marker of investor demand for commercial internet companies. The IPO date is context for the technology sectors, not a labor-market turning point by itself.",
+      sources: [{ label: "The Washington Post, Aug. 10, 1995", url: "https://www.washingtonpost.com/archive/business/1995/08/10/new-issue-lifts-nasdaq/583a843c-7824-43db-9dd1-2ce1f5110587/" }],
     },
     {
       id: "wto",
       n: "China joins WTO",
       y0: 2001,
       y1: 2001,
-      d: "December 2001",
+      d: "December 11, 2001",
       cat: "Policy",
-      sec: ["IN", "MT"],
-      txt: "Trade liberalization reshapes global manufacturing supply chains.",
-      src: "WTO accession record (placeholder)",
+      sec: ["Mach", "Steel", "Txtls"],
+      txt: "China became a WTO member. This is a dated trade-policy marker for manufacturing and trade exposure; it does not isolate the effect on U.S. payrolls.",
+      sources: [{ label: "WTO: China and the WTO", url: "https://www.wto.org/english/thewto_e/countries_e/china_e.htm" }],
     },
     {
       id: "dotcom",
-      n: "Dot-com bust",
-      y0: 2000,
-      y1: 2002,
-      d: "2000–2002",
+      n: "2001 recession",
+      y0: 2001,
+      y1: 2001,
+      d: "March–November 2001",
       cat: "Economy",
-      sec: ["IT", "CM"],
-      txt: "Technology valuations fall sharply; the NBER dates a recession in 2001.",
-      src: "NBER Business Cycle Dating Committee",
+      sec: ["Softw", "Hardw", "Telcm"],
+      txt: "The NBER dates the U.S. recession from March through November 2001. This gives a precise economy-wide comparison window near the dot-com downturn without treating the two as the same event.",
+      sources: [{ label: "NBER business cycle dates", url: "https://www.nber.org/research/data/us-business-cycle-expansions-and-contractions" }],
     },
     {
       id: "sox",
       n: "Sarbanes–Oxley",
       y0: 2002,
       y1: 2002,
-      d: "July 2002",
+      d: "July 30, 2002",
       cat: "Policy",
-      sec: ["FN"],
+      sec: ["Banks", "Fin"],
       txt: "New corporate governance and reporting rules for public companies.",
-      src: "Public Law 107-204 (placeholder)",
+      sources: [{ label: "SEC statement on the signing of Sarbanes–Oxley", url: "https://www.sec.gov/newsroom/press-releases/2002-118-statement-commission-regarding-public-company-accounting-oversight-board" }],
     },
     {
       id: "aws",
@@ -195,42 +117,42 @@
       y1: 2006,
       d: "March 2006",
       cat: "Technology",
-      sec: ["IT"],
-      txt: "On-demand cloud computing becomes a commercial product.",
-      src: "Company announcement (placeholder)",
+      sec: ["Softw", "Hardw"],
+      txt: "Amazon S3 launched as a web service. This marks the commercial availability of one cloud infrastructure service, rather than the start of cloud computing as a whole.",
+      sources: [{ label: "AWS launch announcement", url: "https://aws.amazon.com/blogs/aws/amazon_s3/" }],
     },
     {
       id: "iphone",
       n: "iPhone release",
       y0: 2007,
       y1: 2007,
-      d: "June 2007",
+      d: "June 29, 2007",
       cat: "Technology",
-      sec: ["IT", "CM", "CD"],
-      txt: "Smartphones become a mass-market computing platform.",
-      src: "Company announcement (placeholder)",
+      sec: ["Hardw", "Chips", "Telcm", "Rtail"],
+      txt: "The first iPhone went on sale in the United States, a concrete product milestone for hardware, semiconductor, telecom, and retail industries.",
+      sources: [{ label: "Apple: iPhone premieres June 29, 2007", url: "https://www.apple.com/newsroom/2007/06/28iPhone-Premieres-This-Friday-Night-at-Apple-Retail-Stores/" }],
     },
     {
       id: "gfc",
       n: "Financial crisis",
-      y0: 2008,
+      y0: 2007,
       y1: 2009,
       d: "Dec 2007 – Jun 2009",
       cat: "Economy",
-      sec: ["FN", "RE", "IN"],
-      txt: "A severe recession centered on housing and credit markets.",
-      src: "NBER Business Cycle Dating Committee",
+      sec: ["Banks", "Fin", "RlEst", "Insur"],
+      txt: "The NBER dates the Great Recession from December 2007 through June 2009. The window is useful for comparing financial, insurance, and real-estate payrolls around a documented contraction.",
+      sources: [{ label: "NBER business cycle dates", url: "https://www.nber.org/research/data/us-business-cycle-expansions-and-contractions" }],
     },
     {
       id: "dodd",
       n: "Dodd–Frank",
       y0: 2010,
       y1: 2010,
-      d: "July 2010",
+      d: "July 21, 2010",
       cat: "Policy",
-      sec: ["FN"],
-      txt: "Broad financial regulation reform after the crisis.",
-      src: "Public Law 111-203 (placeholder)",
+      sec: ["Banks", "Fin", "Insur"],
+      txt: "The Dodd–Frank Act was signed into law after the financial crisis, providing a precise policy checkpoint for financial-sector comparisons.",
+      sources: [{ label: "Public Law 111-203 (GovInfo)", url: "https://www.govinfo.gov/app/details/PLAW-111publ203" }],
     },
     {
       id: "covid",
@@ -239,20 +161,23 @@
       y1: 2020,
       d: "Feb – Apr 2020",
       cat: "Economy",
-      sec: ["CD", "EN", "IN"],
-      txt: "A short, deep recession with a sudden shift to remote work.",
-      src: "NBER Business Cycle Dating Committee",
+      sec: ["Rtail", "Meals", "Oil", "Trans"],
+      txt: "The NBER dates the recession from February to April 2020. BLS reported 20.5 million fewer nonfarm payroll jobs in April; leisure and hospitality alone fell by 7.7 million, directly linking this checkpoint to the mapped service industries.",
+      sources: [
+        { label: "NBER business cycle dates", url: "https://www.nber.org/research/data/us-business-cycle-expansions-and-contractions" },
+        { label: "BLS April 2020 employment FAQ", url: "https://www.bls.gov/bls/employment-situation-covid19-faq-april-2020.htm" },
+      ],
     },
     {
       id: "gpt",
       n: "ChatGPT release",
       y0: 2022,
       y1: 2022,
-      d: "November 2022",
+      d: "November 30, 2022",
       cat: "Technology",
-      sec: ["IT", "CM"],
-      txt: "Generative AI reaches a mass audience.",
-      src: "Company announcement (placeholder)",
+      sec: ["Softw", "Chips"],
+      txt: "OpenAI introduced ChatGPT as a research preview. This is a dated technology milestone; the checkpoint does not claim that it caused observed employment changes.",
+      sources: [{ label: "OpenAI launch post", url: "https://openai.com/index/chatgpt/" }],
     },
     {
       id: "lay",
@@ -261,9 +186,12 @@
       y1: 2023,
       d: "2022–2023",
       cat: "Layoffs",
-      sec: ["IT", "CM"],
-      txt: "Large workforce reductions across major technology firms.",
-      src: "Company filings (placeholder)",
+      sec: ["Softw", "Hardw", "Chips"],
+      txt: "Meta announced plans to cut more than 11,000 roles in November 2022. Separately, BLS recorded an 83,000 decline in Information employment during 2023 after a 127,000 increase in 2022. The industry total includes more than tech firms, so it is context rather than a direct count of tech layoffs.",
+      sources: [
+        { label: "Meta employee announcement, Nov. 9, 2022", url: "https://about.fb.com/news/2022/11/mark-zuckerberg-layoff-message-to-employees/" },
+        { label: "BLS: Employment in 2023", url: "https://www.bls.gov/opub/mlr/2024/article/employment-continues-to-expand-in-2023-though-at-a-slower-pace-than-in-the-previous-2-years.htm" },
+      ],
     },
   ];
 
@@ -285,65 +213,55 @@
     wk: "$ per week",
   };
 
-  // ---- mock data generators ----
-  const lerp = (a, y) => {
-    for (let i = 0; i < 3; i++) {
-      if (y <= AY[i + 1]) {
-        const t = (y - AY[i]) / (AY[i + 1] - AY[i]);
-        return a[i] + (a[i + 1] - a[i]) * t;
-      }
-    }
-    return a[3];
-  };
+  let LAB = {};
+  let LABOR_MAPPING = {};
+  let SH = {};
+  let TOT = {};
 
-  const tot = (y) => 5 * Math.pow(10, (y - Y0) / 30);
-
-  function share(y) {
-    const r = S.map((s) => lerp(s.a, y));
-    const t = d3.sum(r);
-    return Object.fromEntries(S.map((s, i) => [s.k, (r[i] / t) * 100]));
+  function buildSectors(industries, laborPayload) {
+    LAB = laborPayload.series || {};
+    LABOR_MAPPING = laborPayload.french_to_bls_group || {};
+    S = industries.map((row, i) => ({
+      k: row.k,
+      n: row.n,
+      s: row.s || row.k,
+      subs: row.subs || [],
+      blsGroup: LABOR_MAPPING[row.k] || null,
+      c: COLORS[i % COLORS.length],
+    }));
+    SK = Object.fromEntries(S.map((s) => [s.k, s]));
   }
 
-  const DIP = {
-    2001: 0.99,
-    2002: 0.98,
-    2003: 0.985,
-    2009: 0.96,
-    2010: 0.955,
-    2011: 0.975,
-    2020: 0.92,
-    2021: 0.97,
-  };
+  function laborValue(k, year, indicator) {
+    const point = LAB[k]?.find((entry) => entry.y === year);
+    return point && Number.isFinite(point[indicator]) ? point[indicator] : null;
+  }
 
-  const nz = (i, y) => Math.sin(i * 12.9898 + y * 78.233);
-  const YRS = d3.range(Y0, Y1 + 1);
+  function laborGroups() {
+    const groups = new Map();
+    Object.entries(LABOR_MAPPING).forEach(([french, group]) => {
+      if (LAB[french] && !groups.has(group)) groups.set(group, french);
+    });
+    return Array.from(groups, ([name, french], i) => ({
+      name,
+      french,
+      color: COLORS[i % COLORS.length],
+    }));
+  }
 
-  const LAB = Object.fromEntries(
-    S.map((s, i) => [
-      s.k,
-      YRS.map((y) => {
-        const d = DIP[y] || 1;
-        const g = y - Y0;
-        const emp =
-          s.e[0] *
-          Math.pow(1 + s.e[1], g) *
-          (1 + (d - 1) * s.x) *
-          (1 + 0.004 * nz(i, y));
-        const hr =
-          s.w[0] * Math.pow(1 + s.w[1], g) * (1 + 0.003 * nz(i + 3, y));
-        return {
-          y,
-          emp,
-          hr,
-          wk: hr * s.h * (1 + (d - 1) * 0.5 * s.x),
-        };
-      }),
-    ])
-  );
+  function laborBaselineYear(indicator) {
+    const mapped = laborGroups();
+    for (let year = Y0; year <= Y1; year += 1) {
+      if (
+        mapped.length &&
+        mapped.every((group) => laborValue(group.french, year, indicator) !== null)
+      ) {
+        return year;
+      }
+    }
+    return null;
+  }
 
-  const SH = Object.fromEntries(YRS.map((y) => [y, share(y)]));
-
-  // ---- state ----
   const dflt = () => ({
     year: 2025,
     sector: null,
@@ -372,6 +290,31 @@
           ? "$" + v.toFixed(2)
           : "$" + Math.round(v);
 
+  const yearData = (y) => {
+    if (SH[y]) return { shares: SH[y], total: TOT[y] };
+    const keys = Object.keys(SH)
+      .map(Number)
+      .sort((a, b) => a - b);
+    if (!keys.length) return { shares: {}, total: 0 };
+    let best = keys[0];
+    for (const k of keys) {
+      if (Math.abs(k - y) < Math.abs(best - y)) best = k;
+    }
+    return { shares: SH[best], total: TOT[best] };
+  };
+
+  function subLines(subs) {
+    if (!subs || !subs.length) return "";
+    const shown = subs.slice(0, SUB_TIP_LIMIT);
+    const extra = subs.length - shown.length;
+    return (
+      `<div class="tip-subs">` +
+      shown.map((s) => `· ${s}`).join("<br>") +
+      (extra > 0 ? `<br>· +${extra} more` : "") +
+      `</div>`
+    );
+  }
+
   const tp = $("tip");
 
   const showTip = (e, h) => {
@@ -395,7 +338,6 @@
     render();
   }
 
-  // ---- controls ----
   function seg(el, opts, get, set) {
     const d = $(el);
     d.innerHTML = "";
@@ -418,7 +360,10 @@
     seg("indSeg", IND, () => st.ind, (k) => (st.ind = k));
     seg(
       "modeSeg",
-      { abs: "Actual", pct: "Change since 1995" },
+      {
+        abs: "Actual",
+        pct: `Change since ${laborBaselineYear(st.ind) ?? "first available year"}`,
+      },
       () => st.mode,
       (k) => (st.mode = k)
     );
@@ -443,6 +388,7 @@
     S.forEach((s) => {
       const b = document.createElement("button");
       b.type = "button";
+      b.title = s.n;
       b.className =
         "chip" +
         (st.sector === s.k ? " on" : "") +
@@ -453,19 +399,18 @@
     });
   }
 
-  // ---- view 1: treemap ----
   function drawTree() {
     const y = st.year;
-    const sh = SH[y];
-    const T = tot(y);
+    const { shares: sh, total: Tmillions } = yearData(y);
+    const Ttrillions = Tmillions / 1e6;
     const W = 560;
     const H = 400;
     const act = active();
 
-    $("treeNote").textContent = `${y} · total ≈ $${T.toFixed(1)}T (invented)`;
+    $("treeNote").textContent = `${y} · total ≈ $${Ttrillions.toFixed(1)}T (Ken French 49)`;
 
     const root = d3
-      .hierarchy({ children: S.map((s) => ({ s, v: sh[s.k] })) })
+      .hierarchy({ children: S.map((s) => ({ s, v: sh[s.k] || 0 })) })
       .sum((d) => d.v || 0)
       .sort((a, b) => b.value - a.value);
 
@@ -473,6 +418,8 @@
 
     const svg = d3.select("#tree").attr("viewBox", `0 0 ${W} ${H}`);
     svg.selectAll("*").remove();
+
+    const base = yearData(Y0).shares;
 
     const g = svg
       .selectAll("g")
@@ -484,13 +431,16 @@
       .on("mouseleave", hideTip)
       .on("mousemove", (e, d) => {
         const s = d.data.s;
-        const p = sh[s.k];
-        const p0 = SH[Y0][s.k];
+        const p = sh[s.k] || 0;
+        const p0 = base[s.k] || 0;
         showTip(
           e,
-          `<b>${s.n}</b><br>$${(p * T / 100).toFixed(2)}T · ${p.toFixed(1)}% of index<br>${
-            p - p0 >= 0 ? "+" : ""
-          }${(p - p0).toFixed(1)} pts since ${Y0}`
+          `<b>${s.n}</b> <span class="tip-code">(${s.s})</span><br>` +
+            `$${((p * Ttrillions) / 100).toFixed(2)}T · ${p.toFixed(
+              1
+            )}% of US equity market<br>` +
+            `${p - p0 >= 0 ? "+" : ""}${(p - p0).toFixed(1)} pts since ${Y0}` +
+            subLines(s.subs)
         );
       });
 
@@ -503,51 +453,76 @@
       .attr("stroke", (d) => (st.sector === d.data.s.k ? "var(--ink)" : "none"))
       .attr("stroke-width", 3);
 
-    g.filter((d) => d.x1 - d.x0 > 62 && d.y1 - d.y0 > 36).each(function (d) {
+    g.filter((d) => d.x1 - d.x0 > 52 && d.y1 - d.y0 > 28).each(function (d) {
       const t = d3.select(this);
-      const big = d.x1 - d.x0 > 150 && d.y1 - d.y0 > 90;
+      const big = d.x1 - d.x0 > 120 && d.y1 - d.y0 > 70;
+      const pct = sh[d.data.s.k] || 0;
       t.append("text")
-        .attr("x", 8)
-        .attr("y", big ? 26 : 18)
+        .attr("x", 6)
+        .attr("y", big ? 22 : 16)
         .attr("fill", "#fff")
-        .attr("font-size", big ? 17 : 12)
+        .attr("font-size", big ? 15 : 11)
         .attr("font-weight", 600)
         .attr("opacity", !act || act.includes(d.data.s.k) ? 1 : 0.5)
         .text(d.data.s.s);
-      t.append("text")
-        .attr("x", 8)
-        .attr("y", big ? 48 : 34)
-        .attr("fill", "#fff")
-        .attr("font-size", big ? 22 : 12)
-        .attr("font-weight", big ? 700 : 400)
-        .attr("opacity", !act || act.includes(d.data.s.k) ? 1 : 0.5)
-        .text(sh[d.data.s.k].toFixed(1) + "%");
+      if (d.x1 - d.x0 > 52 && d.y1 - d.y0 > 36) {
+        t.append("text")
+          .attr("x", 6)
+          .attr("y", big ? 42 : 30)
+          .attr("fill", "#fff")
+          .attr("font-size", big ? 18 : 11)
+          .attr("font-weight", big ? 700 : 400)
+          .attr("opacity", !act || act.includes(d.data.s.k) ? 1 : 0.5)
+          .text(pct.toFixed(1) + "%");
+      }
     });
   }
 
-  // ---- view 2: labor lines ----
   function drawLab() {
-    const W = 640;
+    if (!S.length) return;
+    const W = TIME_W;
     const H = 400;
-    const m = { l: 54, r: 14, t: 10, b: 28 };
+    const m = { l: TIME_M.l, r: TIME_M.r, t: 10, b: 28 };
     const ind = st.ind;
     const mode = st.mode;
     const act = active();
+    const activeGroups = act
+      ? Array.from(new Set(act.map((k) => LABOR_MAPPING[k]).filter(Boolean)))
+      : null;
+    const baselineYear = laborBaselineYear(ind);
 
     $("labTitle").textContent =
-      IND[st.ind] + (mode === "pct" ? ", change since 1995" : "");
+      IND[st.ind] +
+      (mode === "pct" ? `, change since ${baselineYear ?? "first available year"}` : "");
     $("labNote").textContent =
       UNIT[ind] + (mode === "abs" && ind === "emp" ? " · log scale" : "");
 
-    const series = S.map((s) => ({
-      s,
-      pts: LAB[s.k].map((p) => ({
-        y: p.y,
-        v: mode === "abs" ? p[ind] : p[ind] / LAB[s.k][0][ind] - 1,
-      })),
-    }));
+    const series = laborGroups().map((group) => {
+      const baseline =
+        (baselineYear !== null && laborValue(group.french, baselineYear, ind)) ??
+        LAB[group.french].find((point) => Number.isFinite(point[ind]))?.[ind];
+      return {
+        group: group.name,
+        color: group.color,
+        pts: LAB[group.french].map((point) => {
+          const raw = Number.isFinite(point[ind]) ? point[ind] : null;
+          return {
+            y: point.y,
+            v:
+              raw === null
+                ? null
+                : mode === "abs"
+                  ? raw
+                  : Number.isFinite(baseline) && baseline !== 0
+                    ? raw / baseline - 1
+                    : null,
+          };
+        }),
+      };
+    });
 
-    const all = series.flatMap((d) => d.pts.map((p) => p.v));
+    const all = series.flatMap((d) => d.pts.map((p) => p.v).filter(Number.isFinite));
+    if (!all.length) return;
     const x = d3.scaleLinear([Y0, Y1], [m.l, W - m.r]);
     const y =
       mode === "abs"
@@ -608,23 +583,25 @@
 
     const ln = d3
       .line()
+      .defined((p) => Number.isFinite(p.v))
       .x((p) => x(p.y))
       .y((p) => y(p.v));
 
     series.forEach((d) => {
-      const on = !act || act.includes(d.s.k);
+      const on = !activeGroups || activeGroups.includes(d.group);
       svg
         .append("path")
         .attr("d", ln(d.pts))
         .attr("fill", "none")
-        .attr("stroke", d.s.c)
-        .attr("stroke-width", on && act ? 3 : 1.8)
-        .attr("opacity", on ? (act ? 1 : 0.85) : 0.14);
+        .attr("stroke", d.color)
+        .attr("stroke-width", on && activeGroups ? 2.6 : 1.2)
+        .attr("opacity", on ? (activeGroups ? 1 : 0.72) : 0.08);
     });
 
-    if (act) {
-      act.forEach((k) => {
-        const d = series.find((q) => q.s.k === k);
+    if (activeGroups) {
+      activeGroups.forEach((group) => {
+        const d = series.find((q) => q.group === group);
+        if (!d) return;
         const p = d.pts[d.pts.length - 1];
         svg
           .append("text")
@@ -633,8 +610,8 @@
           .attr("text-anchor", "end")
           .attr("font-size", 11)
           .attr("font-weight", 600)
-          .attr("fill", d.s.c)
-          .text(d.s.s);
+          .attr("fill", d.color)
+          .text(d.group);
       });
     }
 
@@ -676,22 +653,25 @@
         );
         cur.attr("x1", x(yr)).attr("x2", x(yr)).attr("opacity", 0.6);
         const rows = series
-          .filter((d) => !act || act.includes(d.s.k))
-          .map((d) => ({ d, v: d.pts[yr - Y0].v }))
-          .sort((a, b) => b.v - a.v);
+          .filter((d) => !activeGroups || activeGroups.includes(d.group))
+          .map((d) => ({ d, v: d.pts.find((point) => point.y === yr)?.v }))
+          .filter((row) => Number.isFinite(row.v))
+          .sort((a, b) => b.v - a.v)
+          .slice(0, 12);
         showTip(
           e,
           `<b>${yr}</b><br>` +
-            rows
-              .map(
+            (rows.length
+              ? rows.map(
                 (r) =>
-                  `<i style="background:${r.d.s.c}"></i>${r.d.s.s}: ${fmt(
+                  `<i style="background:${r.d.color}"></i>${r.d.group}: ${fmt(
                     r.v,
                     ind,
                     mode
                   )}`
               )
               .join("<br>")
+              : "No BLS observation for this year and measure.")
         );
       })
       .on("mouseleave", () => {
@@ -700,15 +680,16 @@
       });
 
     $("mapNote").textContent = st.sector
-      ? `${SK[st.sector].n} is paired with BLS “${SK[st.sector].ind}” — an approximation, not an exact match.`
-      : "Each sector is paired with one broad BLS industry — an approximation, not an exact match.";
+      ? LABOR_MAPPING[st.sector]
+        ? `${SK[st.sector].n} uses the BLS ${LABOR_MAPPING[st.sector]} aggregate. This is a broad industry match.`
+        : `${SK[st.sector].n} has no matching series in the selected BLS payroll groups.`
+      : "BLS CES annual averages. Mapped French industries share their broader BLS group series; earnings begin in 2007. Agriculture and Other have no BLS match.";
   }
 
-  // ---- view 3: timeline ----
   function drawTl() {
-    const W = 1200;
+    const W = TIME_W;
     const H = 190;
-    const m = { l: 100, r: 40 };
+    const m = { l: TIME_M.l, r: TIME_M.r };
     const x = d3.scaleLinear([Y0, Y1], [m.l, W - m.r]);
     const lane = (c) => 28 + CATS.indexOf(c) * 38;
     const act = st.sector;
@@ -817,7 +798,6 @@
     });
   }
 
-  // ---- event detail ----
   function drawDetail() {
     const el = $("detail");
     const e = st.event && EV.find((q) => q.id === st.event);
@@ -832,28 +812,36 @@
     const ya = Math.min(Y1, e.y1 + 1);
     const secs =
       st.sector && e.sec.includes(st.sector) ? [st.sector] : e.sec;
+    const shB = yearData(yb).shares;
+    const shA = yearData(ya).shares;
 
     const ch = (k, f) => {
-      const a = LAB[k][yb - Y0][f];
-      const b = LAB[k][ya - Y0][f];
+      if (!LAB[k]) return "—";
+      const a = laborValue(k, yb, f);
+      const b = laborValue(k, ya, f);
+      if (a === null || b === null || a === 0) return "—";
       const p = (b / a - 1) * 100;
       return (p >= 0 ? "+" : "") + p.toFixed(1) + "%";
     };
 
-    el.innerHTML = `<h3>${e.n}</h3><div class="meta">${e.d} · ${e.cat} · Source: ${e.src}</div><p style="margin:0;max-width:70ch">${e.txt}</p>
-<table><tr><th>Related sector</th><th>Index share, ${yb} → ${ya}</th><th>Employment</th><th>Weekly earnings</th></tr>
+    const sources = (e.sources || [])
+      .map((source) => `<a href="${source.url}" target="_blank" rel="noopener noreferrer">${source.label}</a>`)
+      .join(" · ");
+    el.innerHTML = `<h3>${e.n}</h3><div class="meta">${e.d} · ${e.cat} · Source: ${sources}</div><p style="margin:0;max-width:70ch">${e.txt}</p>
+<table><tr><th>Related sector</th><th>Market share, ${yb} → ${ya}</th><th>Employment</th><th>Weekly earnings</th></tr>
 ${secs
-  .map(
-    (k) =>
-      `<tr><td>${SK[k].s}</td><td>${SH[yb][k].toFixed(1)}% → ${SH[ya][k].toFixed(
-        1
-      )}%</td><td>${ch(k, "emp")}</td><td>${ch(k, "wk")}</td></tr>`
-  )
+  .map((k) => {
+    const label = SK[k] ? SK[k].s : k;
+    return `<tr><td>${label}</td><td>${(shB[k] || 0).toFixed(1)}% → ${(
+      shA[k] || 0
+    ).toFixed(1)}%</td><td>${ch(k, "emp")}</td><td>${ch(k, "wk")}</td></tr>`;
+  })
   .join("")}</table>
-<p class="note">Changes between ${yb} and ${ya}. These show timing, not cause.</p>`;
+<p class="note">Market shares from Ken French (firms × avg size). Labor figures are BLS CES broad-group observations mapped to these industries. Timing, not cause.</p>`;
   }
 
   function render() {
+    if (!S.length) return;
     controls();
     drawTree();
     drawLab();
@@ -873,5 +861,29 @@ ${secs
     $("intro").style.display = "none";
   };
 
-  render();
+  Promise.all([
+    fetch(DOMINANCE_URL).then((r) => {
+      if (!r.ok) throw new Error("Failed to load industry dominance data");
+      return r.json();
+    }),
+    fetch(LABOR_URL).then((r) => {
+      if (!r.ok) throw new Error("Failed to load BLS labor data");
+      return r.json();
+    }),
+  ])
+    .then(([payload, laborPayload]) => {
+      buildSectors(payload.industries || [], laborPayload);
+      SH = {};
+      TOT = {};
+      Object.entries(payload.years || {}).forEach(([y, row]) => {
+        const yi = +y;
+        SH[yi] = row.shares;
+        TOT[yi] = row.total;
+      });
+      render();
+    })
+    .catch((err) => {
+      console.error(err);
+      $("treeNote").textContent = "Could not load visualization data.";
+    });
 })();

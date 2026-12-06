@@ -1,0 +1,8 @@
+Average Value Weighted Returns -- Monthly
+Average Equal Weighted Returns -- Monthly
+Average Value Weighted Returns -- Annual
+Average Equal Weighted Returns -- Annual
+Number of Firms in Portfolios
+Average Firm Size
+Sum of BE / Sum of ME
+Value-Weighted Average of BE/ME

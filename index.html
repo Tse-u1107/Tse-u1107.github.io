@@ -25,23 +25,24 @@
         those shifts.
       </p>
       <span class="mock"
-        >Mock-up: all numbers are invented for layout testing, not real S&amp;P
-        500 or BLS data</span
+        >Treemap uses real Ken French 49-industry market-value shares. Labor
+        lines use annual BLS CES data mapped to broad industries.</span
       >
 
       <div class="intro" id="intro">
         <div>
           <b>1 · Where the value sits</b>
           <p>
-            The treemap sizes each sector by its share of S&amp;P 500 market
-            capitalization in the chosen year.
+            The treemap sizes each Ken French industry by its share of US equity
+            market value (firms × average firm size) in the chosen year. Hover
+            for SIC subcategories.
           </p>
         </div>
         <div>
           <b>2 · What workers got</b>
           <p>
-            The line chart follows employment and pay in the matching industry,
-            as values or change since 1995.
+            The line chart uses annual BLS employment and pay for each mapped
+            industry group. Earnings begin in 2007.
           </p>
         </div>
         <div>
@@ -55,36 +56,12 @@
       </div>
 
       <div class="bar">
-        <div class="grp">
-          <span>Year</span>
-          <input
-            type="range"
-            id="yr"
-            min="1995"
-            max="2025"
-            value="2025"
-            aria-label="Year"
-          />
-          <span class="yr" id="yrv">2025</span>
-        </div>
-        <div class="grp">
-          <span>Labor indicator</span>
-          <div class="seg" id="indSeg"></div>
-        </div>
-        <div class="grp">
-          <span>Values</span>
-          <div class="seg" id="modeSeg"></div>
-        </div>
-        <div class="grp">
-          <span>Events</span>
-          <div id="catChips" class="chips" style="margin: 0"></div>
-        </div>
+        <span class="grp-label">Industry filter</span>
         <button class="reset" id="reset" type="button">Reset</button>
       </div>
-
       <div class="chips" id="secChips" aria-label="Sector selector"></div>
 
-      <div class="row">
+      <div class="views">
         <section class="pan">
           <header>
             <h2>Corporate wealth by sector</h2>
@@ -92,34 +69,64 @@
           </header>
           <svg id="tree" aria-label="Sector market-cap treemap"></svg>
           <p class="note">
-            Area = share of total S&amp;P 500 market cap. Click a sector to
-            filter the other views.
+            Area = share of Ken French 49-industry market value (firms × average
+            firm size). Hover for SIC subcategories; click to filter other
+            views.
           </p>
         </section>
+
         <section class="pan">
           <header>
             <h2 id="labTitle">Labor market</h2>
             <small id="labNote"></small>
           </header>
+          <div class="bar bar-inline">
+            <div class="grp">
+              <span>Year</span>
+              <input
+                type="range"
+                id="yr"
+                min="1995"
+                max="2025"
+                value="2025"
+                aria-label="Year"
+              />
+              <span class="yr" id="yrv">2025</span>
+            </div>
+            <div class="grp">
+              <span>Labor indicator</span>
+              <div class="seg" id="indSeg"></div>
+            </div>
+            <div class="grp">
+              <span>Values</span>
+              <div class="seg" id="modeSeg"></div>
+            </div>
+          </div>
           <svg id="lab" aria-label="Labor market line chart"></svg>
           <p class="note" id="mapNote">
-            Each sector is paired with one broad BLS industry — an
-            approximation, not an exact match.
+            French industries mapped to the same broad BLS group share its
+            aggregate labor series.
           </p>
         </section>
-      </div>
 
-      <section class="pan" style="margin-top: 18px">
-        <header>
-          <h2>Historical checkpoints</h2>
-          <small
-            >Select a marker. Presence on the timeline does not imply
-            cause.</small
-          >
-        </header>
-        <svg id="tl" aria-label="Historical event timeline"></svg>
-        <div id="detail"></div>
-      </section>
+        <section class="pan">
+          <header>
+            <h2>Historical checkpoints</h2>
+            <small
+              >Select a marker. Presence on the timeline does not imply
+              cause.</small
+            >
+          </header>
+          <div class="bar bar-inline">
+            <div class="grp">
+              <span>Events</span>
+              <div id="catChips" class="chips" style="margin: 0"></div>
+            </div>
+          </div>
+          <svg id="tl" aria-label="Historical event timeline"></svg>
+          <div id="detail"></div>
+        </section>
+      </div>
     </div>
 
     <div id="tip" role="tooltip"></div>

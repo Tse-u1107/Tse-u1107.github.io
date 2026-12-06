@@ -1,35 +1,95 @@
 # The Price of Progress
 
-Interactive D3 visualization exploring how corporate wealth, employment, and wages have moved across American sectors — alongside technological and economic events.
+Interactive D3 visualization exploring how corporate wealth, employment, and wages have moved across American industries — alongside technological and economic events.
 
 **Live site:** [tse-u1107.github.io](https://tse-u1107.github.io)
 
 ## What’s here
 
-- **Treemap** — sector share of S&P 500 market cap by year
-- **Labor lines** — employment, hourly, and weekly earnings (actual or change since 1995)
+- **Treemap** — Ken French **49-industry** share of US equity market value by year (`firms × average firm size`). Tooltips list SIC subcategories from `Siccodes49.txt`.
+- **Labor lines** — 10 annual BLS CES group series for employment / hourly / weekly earnings; French industry selection highlights its mapped BLS group
 - **Timeline** — technology, economy, policy, and layoff checkpoints with before/after detail
-
-All chart values in this mock are **synthetic**, invented for layout and interaction testing — not real S&P 500 or BLS data.
 
 ## Stack
 
-Plain HTML, CSS, and JavaScript with [D3.js](https://d3js.org/) (CDN). No build step.
+Plain HTML, CSS, and JavaScript with [D3.js](https://d3js.org/) (CDN). No frontend bundler.
 
 ## Run locally
 
-Open `index.html` in a browser, or serve the folder:
+Serve the project root (needed so `fetch` can load the JSON):
 
 ```bash
 python3 -m http.server 8765
 ```
 
-Then visit `http://127.0.0.1:8765/`.
+Then open `http://127.0.0.1:8765/`.
+
+## Controls (UI)
+
+| Control | What it does |
+|---|---|
+| **Year** slider | Sets the treemap December snapshot (1995–2025) and the dashed reference year |
+| **Labor indicator** | Switches the line chart among employment / hourly / weekly earnings |
+| **Values** | Actual levels vs % change from the first complete year (employment 1995; earnings 2007) |
+| **Events** chips | Show/hide timeline categories (Technology, Economy, Policy, Layoffs) |
+| **Industry** chips | Highlight one Ken French industry across views (same as clicking a treemap tile) |
+| **Reset** | Clears selection and restores defaults |
+| Timeline markers | Select an event to shade its years and show before/after market-share detail |
+
+## Rebuild data
+
+Ken French combined CSVs live under `data/KenFrenchMarket/{12,49}/`. Split them into section files, then rebuild the treemap JSON.
+
+```bash
+# 1) Split the combined portfolio CSV into section CSVs
+python3 data/KenFrenchMarket/split_industry_portfolios.py --industries 49
+# or: python3 data/KenFrenchMarket/split_industry_portfolios.py --industries 12
+
+# 2) Build yearly dominance shares (+ SIC subcategory labels for 49)
+python3 data/KenFrenchMarket/build_industry_dominance.py --industries 49
+```
+
+Outputs:
+
+- `data/KenFrenchMarket/49/49_Industry_Portfolios_sections/*.csv`
+- `data/industry_dominance_49.json` ← loaded by `js/main.js`
+
+Optional flags:
+
+```bash
+python3 data/KenFrenchMarket/build_industry_dominance.py -n 49 --year0 1995 --year1 2025
+python3 data/KenFrenchMarket/build_industry_dominance.py -n 12   # 12-industry variant
+```
+
+Method: for each December (`YYYY12`), `market_value ≈ number_of_firms × average_firm_size`, then normalize to percent shares. Missing Ken French codes (`-99.99` / `-999`) are treated as zero.
+
+Related helpers:
+
+```bash
+# Drop rows with no letters (headers / section titles only)
+python3 strip_numbers.py data/KenFrenchMarket/49/49_Industry_Portfolios.csv
+```
 
 ## Project layout
 
 ```
-index.html   # page structure
-css/         # styles
-js/          # D3 charts, controls, and mock data
+index.html
+css/style.css
+js/main.js
+data/
+  industry_dominance_49.json
+  bls/
+    raw/ce.data.0.AllCESSeries
+    process_ces.py
+    process_qcew.py
+    processed/labor_data.json
+  KenFrenchMarket/
+    split_industry_portfolios.py
+    build_industry_dominance.py
+    49/
+      49_Industry_Portfolios.csv
+      Siccodes49.txt
+      49_Industry_Portfolios_sections/
+    12/
+      ...
 ```

@@ -1,0 +1,52 @@
+BLS SOURCE NOTES
+===============
+
+CES source file
+---------------
+
+Local file:
+  raw/ce.data.0.AllCESSeries
+
+Official BLS CES time-series bulk-data directory:
+  https://download.bls.gov/pub/time.series/ce/
+Original BLS filename:
+  ce.data.0.AllData
+Direct source URL:
+  https://download.bls.gov/pub/time.series/ce/ce.data.0.AllData
+CES series metadata file:
+  https://download.bls.gov/pub/time.series/ce/ce.series
+
+The local file is the BLS CES all-series data file supplied in this workspace.
+The processor uses the 30 series IDs constructed from the supplied 10 CES
+supersector codes and 3 data-type codes. These CES series are seasonally
+adjusted. BLS CES series documentation:
+  https://www.bls.gov/web/empsit/cesfaq.htm
+  https://www.bls.gov/developers/
+
+QCEW source files
+-----------------
+
+Files under qcew/quarterly/ named qcew_national_YYYY_qN.csv
+  Source URL pattern:
+  https://data.bls.gov/cew/data/api/YYYY/N/area/US000.csv
+  Downloaded range: 2014 Q1 through 2026 Q2.
+  These are original BLS QCEW quarterly CSV responses for the United States
+  national area (area code US000). No transformations have been applied to
+  those source files.
+
+BLS documentation for the QCEW open CSV endpoint and fields:
+  https://www.bls.gov/cew/additional-resources/open-data/home.htm
+  https://www.bls.gov/cew/additional-resources/open-data/csv-data-slices.htm
+BLS downloadable archives for additional QCEW history:
+  https://www.bls.gov/cew/downloadable-data-files.htm
+
+Generated files
+---------------
+
+  processed/ces_annual_by_bls_group.csv
+  processed/ces_annual_by_french_industry.csv
+  processed/labor_data.json
+  processed/qcew_national_quarterly.csv
+
+CES files are built by process_ces.py. The QCEW combined file is built by
+process_qcew.py. See README.md for commands and aggregation details.
