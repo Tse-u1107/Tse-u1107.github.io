@@ -6,7 +6,7 @@ Interactive D3 visualization exploring how corporate wealth, employment, and wag
 
 ## What’s here
 
-- **Treemap** — Ken French **49-industry** share of US equity market value by year (`firms × average firm size`). Tooltips list SIC subcategories from `Siccodes49.txt`.
+- **Treemap + area chart** — monthly Ken French **49-industry** shares of US equity market value (`firms × average firm size`). Tooltips list SIC subcategories from `Siccodes49.txt`.
 - **Labor lines** — 10 annual BLS CES group series for employment / hourly / weekly earnings; French industry selection highlights its mapped BLS group
 - **Timeline** — technology, economy, policy, and layoff checkpoints with before/after detail
 
@@ -28,7 +28,7 @@ Then open `http://127.0.0.1:8765/`.
 
 | Control | What it does |
 |---|---|
-| **Year** slider | Sets the treemap December snapshot (1995–2025) and the dashed reference year |
+| **Month** slider | Sets the treemap and area chart monthly snapshot (1995–2025) |
 | **Labor indicator** | Switches the line chart among employment / hourly / weekly earnings |
 | **Values** | Actual levels vs % change from the first complete year (employment 1995; earnings 2007) |
 | **Events** chips | Show/hide timeline categories (Technology, Economy, Policy, Layoffs) |
@@ -45,7 +45,7 @@ Ken French combined CSVs live under `data/KenFrenchMarket/{12,49}/`. Split them 
 python3 data/KenFrenchMarket/split_industry_portfolios.py --industries 49
 # or: python3 data/KenFrenchMarket/split_industry_portfolios.py --industries 12
 
-# 2) Build yearly dominance shares (+ SIC subcategory labels for 49)
+# 2) Build monthly market-cap shares (+ SIC subcategory labels for 49)
 python3 data/KenFrenchMarket/build_industry_dominance.py --industries 49
 ```
 
@@ -61,7 +61,7 @@ python3 data/KenFrenchMarket/build_industry_dominance.py -n 49 --year0 1995 --ye
 python3 data/KenFrenchMarket/build_industry_dominance.py -n 12   # 12-industry variant
 ```
 
-Method: for each December (`YYYY12`), `market_value ≈ number_of_firms × average_firm_size`, then normalize to percent shares. Missing Ken French codes (`-99.99` / `-999`) are treated as zero.
+Method: for each month (`YYYYMM`), `market_value ≈ number_of_firms × average_firm_size`, then normalize to percent shares. Missing Ken French codes (`-99.99` / `-999`) are treated as zero. Annual December snapshots are also kept for event comparisons.
 
 Related helpers:
 

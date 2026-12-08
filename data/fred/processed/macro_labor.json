@@ -1,0 +1,350 @@
+{
+  "metadata": {
+    "window": [
+      1995,
+      2025
+    ],
+    "index_base_year": 1995,
+    "quarterly_rule": "Use the October 1 observation (Q4) for each year.",
+    "market_cap": {
+      "source": "Ken French 49-industry portfolio estimate",
+      "file": "../industry_dominance_49.json",
+      "unit": "millions of dollars",
+      "method": "December number of firms \u00d7 average firm size, summed across 49 industries"
+    },
+    "wages": {
+      "source": "Real hourly wage (2025$) - Hourly wage percentiles - Time Series.csv",
+      "unit": "2025 dollars per hour; real cash wages",
+      "columns": {
+        "wage_p10": "10th percentile",
+        "wage_median": "50th percentile median",
+        "wage_p90": "90th percentile"
+      }
+    },
+    "ophnfb": {
+      "source": "BLS via FRED OPHNFB",
+      "unit": "index, 2017=100; nonfarm business labor productivity"
+    },
+    "comprnfb": {
+      "source": "BLS via FRED COMPRNFB",
+      "unit": "index, 2017=100; real hourly compensation including benefits"
+    },
+    "labor_share": {
+      "source": "BLS via FRED PRS85006173",
+      "unit": "index, 2017=100; nonfarm business labor share, not a percentage level"
+    },
+    "interpretation": "Indexed series describe trends and do not establish causation."
+  },
+  "years": [
+    {
+      "year": 1995,
+      "market_cap": 6067613.57,
+      "wage_p10": 9.748094803985325,
+      "wage_median": 19.601620696668967,
+      "wage_p90": 43.53592733345408,
+      "ophnfb": 63.274,
+      "comprnfb": 78.03,
+      "labor_share": 107.354
+    },
+    {
+      "year": 1996,
+      "market_cap": 7695397.91,
+      "wage_p10": 9.69921546330917,
+      "wage_median": 19.494752703684057,
+      "wage_p90": 43.98548260736825,
+      "ophnfb": 64.587,
+      "comprnfb": 78.373,
+      "labor_share": 107.067
+    },
+    {
+      "year": 1997,
+      "market_cap": 9603495.1,
+      "wage_p10": 9.96744717352788,
+      "wage_median": 19.70762854144806,
+      "wage_p90": 44.52285857515844,
+      "ophnfb": 66.246,
+      "comprnfb": 80.832,
+      "labor_share": 107.901
+    },
+    {
+      "year": 1998,
+      "market_cap": 11263348.73,
+      "wage_p10": 10.542683351844486,
+      "wage_median": 20.47777439212205,
+      "wage_p90": 45.96067854780591,
+      "ophnfb": 68.628,
+      "comprnfb": 83.952,
+      "labor_share": 109.539
+    },
+    {
+      "year": 1999,
+      "market_cap": 13824530.63,
+      "wage_p10": 10.743748499442793,
+      "wage_median": 20.974803629289024,
+      "wage_p90": 46.72087605246185,
+      "ophnfb": 71.516,
+      "comprnfb": 86.02,
+      "labor_share": 109.266
+    },
+    {
+      "year": 2000,
+      "market_cap": 13777717.24,
+      "wage_p10": 10.757199411990594,
+      "wage_median": 21.06532741445655,
+      "wage_p90": 47.31126343128733,
+      "ophnfb": 73.353,
+      "comprnfb": 88.473,
+      "labor_share": 111.152
+    },
+    {
+      "year": 2001,
+      "market_cap": 12207024.28,
+      "wage_p10": 11.124060717918272,
+      "wage_median": 21.52188810262564,
+      "wage_p90": 49.22041662495983,
+      "ophnfb": 75.555,
+      "comprnfb": 90.091,
+      "labor_share": 110.498
+    },
+    {
+      "year": 2002,
+      "market_cap": 10397034.13,
+      "wage_p10": 11.34474245006388,
+      "wage_median": 21.869950986161363,
+      "wage_p90": 50.157513073447994,
+      "ophnfb": 77.749,
+      "comprnfb": 89.928,
+      "labor_share": 108.462
+    },
+    {
+      "year": 2003,
+      "market_cap": 12185570.11,
+      "wage_p10": 11.333558437687126,
+      "wage_median": 22.059354621519173,
+      "wage_p90": 49.87851892596938,
+      "ophnfb": 82.068,
+      "comprnfb": 92.89,
+      "labor_share": 106.88
+    },
+    {
+      "year": 2004,
+      "market_cap": 13537655.02,
+      "wage_p10": 11.26343667298744,
+      "wage_median": 22.133871758542988,
+      "wage_p90": 50.615022516897916,
+      "ophnfb": 83.433,
+      "comprnfb": 93.425,
+      "labor_share": 106.095
+    },
+    {
+      "year": 2005,
+      "market_cap": 14628890.32,
+      "wage_p10": 11.051771924044857,
+      "wage_median": 22.008909108137598,
+      "wage_p90": 50.60676541785551,
+      "ophnfb": 84.834,
+      "comprnfb": 93.01,
+      "labor_share": 103.982
+    },
+    {
+      "year": 2006,
+      "market_cap": 16281469.66,
+      "wage_p10": 11.091618815071563,
+      "wage_median": 22.1150607165475,
+      "wage_p90": 51.36441341872904,
+      "ophnfb": 85.708,
+      "comprnfb": 94.816,
+      "labor_share": 104.823
+    },
+    {
+      "year": 2007,
+      "market_cap": 16656104.83,
+      "wage_p10": 11.272991666666666,
+      "wage_median": 22.178993085002904,
+      "wage_p90": 52.01333564837771,
+      "ophnfb": 87.716,
+      "comprnfb": 94.728,
+      "labor_share": 104.334
+    },
+    {
+      "year": 2008,
+      "market_cap": 9813434.6,
+      "wage_p10": 11.271698839273483,
+      "wage_median": 22.169066195012665,
+      "wage_p90": 52.456971400037084,
+      "ophnfb": 87.901,
+      "comprnfb": 96.489,
+      "labor_share": 106.13
+    },
+    {
+      "year": 2009,
+      "market_cap": 11926662.58,
+      "wage_p10": 11.451378750050614,
+      "wage_median": 22.662166325720808,
+      "wage_p90": 53.73351656919143,
+      "ophnfb": 93.644,
+      "comprnfb": 96.171,
+      "labor_share": 100.997
+    },
+    {
+      "year": 2010,
+      "market_cap": 13460393.02,
+      "wage_p10": 11.427694278370803,
+      "wage_median": 22.44342538286929,
+      "wage_p90": 53.7522780470028,
+      "ophnfb": 94.963,
+      "comprnfb": 96.098,
+      "labor_share": 99.121
+    },
+    {
+      "year": 2011,
+      "market_cap": 14067669.03,
+      "wage_p10": 11.218772200772202,
+      "wage_median": 21.97116330710156,
+      "wage_p90": 53.10039388148478,
+      "ophnfb": 94.6,
+      "comprnfb": 93.257,
+      "labor_share": 97.84
+    },
+    {
+      "year": 2012,
+      "market_cap": 15578444.2,
+      "wage_p10": 11.033371212121212,
+      "wage_median": 21.84911197488958,
+      "wage_p90": 53.59307842615883,
+      "ophnfb": 94.932,
+      "comprnfb": 96.558,
+      "labor_share": 101.167
+    },
+    {
+      "year": 2013,
+      "market_cap": 20042892.07,
+      "wage_p10": 11.11792221691794,
+      "wage_median": 21.963573833711123,
+      "wage_p90": 54.01732283009739,
+      "ophnfb": 96.761,
+      "comprnfb": 95.111,
+      "labor_share": 97.562
+    },
+    {
+      "year": 2014,
+      "market_cap": 22523470.44,
+      "wage_p10": 11.209963099630995,
+      "wage_median": 21.968077788687282,
+      "wage_p90": 53.88526496887208,
+      "ophnfb": 97.075,
+      "comprnfb": 96.795,
+      "labor_share": 99.037
+    },
+    {
+      "year": 2015,
+      "market_cap": 22008989.37,
+      "wage_p10": 11.660108953952083,
+      "wage_median": 22.473966468405322,
+      "wage_p90": 56.01354101524745,
+      "ophnfb": 97.787,
+      "comprnfb": 98.762,
+      "labor_share": 100.174
+    },
+    {
+      "year": 2016,
+      "market_cap": 22718652.08,
+      "wage_p10": 12.029036392083453,
+      "wage_median": 22.993368551944048,
+      "wage_p90": 57.54113791104114,
+      "ophnfb": 99.271,
+      "comprnfb": 98.871,
+      "labor_share": 99.274
+    },
+    {
+      "year": 2017,
+      "market_cap": 26772985.81,
+      "wage_p10": 12.355298009227505,
+      "wage_median": 23.340229897917624,
+      "wage_p90": 58.70230874397773,
+      "ophnfb": 101.031,
+      "comprnfb": 101.0,
+      "labor_share": 100.128
+    },
+    {
+      "year": 2018,
+      "market_cap": 27624946.04,
+      "wage_p10": 12.46217264393321,
+      "wage_median": 23.575910839785617,
+      "wage_p90": 59.466898801128345,
+      "ophnfb": 101.486,
+      "comprnfb": 101.218,
+      "labor_share": 100.051
+    },
+    {
+      "year": 2019,
+      "market_cap": 30556532.37,
+      "wage_p10": 12.665943196384829,
+      "wage_median": 24.081953218312957,
+      "wage_p90": 60.116262155576564,
+      "ophnfb": 105.103,
+      "comprnfb": 103.334,
+      "labor_share": 99.588
+    },
+    {
+      "year": 2020,
+      "market_cap": 36590405.44,
+      "wage_p10": 13.497134856810428,
+      "wage_median": 25.659763563856615,
+      "wage_p90": 64.83866535879393,
+      "ophnfb": 110.599,
+      "comprnfb": 111.637,
+      "labor_share": 102.798
+    },
+    {
+      "year": 2021,
+      "market_cap": 46855634.01,
+      "wage_p10": 13.572678365299305,
+      "wage_median": 25.09532413279248,
+      "wage_p90": 62.29297232486606,
+      "ophnfb": 111.797,
+      "comprnfb": 109.03,
+      "labor_share": 99.455
+    },
+    {
+      "year": 2022,
+      "market_cap": 40609123.99,
+      "wage_p10": 13.712712647267837,
+      "wage_median": 24.85453228430527,
+      "wage_p90": 62.92593940312824,
+      "ophnfb": 110.219,
+      "comprnfb": 104.458,
+      "labor_share": 96.94
+    },
+    {
+      "year": 2023,
+      "market_cap": 44402769.42,
+      "wage_p10": 14.240452943981406,
+      "wage_median": 25.174625390355736,
+      "wage_p90": 63.24641621028677,
+      "ophnfb": 114.037,
+      "comprnfb": 106.689,
+      "labor_share": 96.307
+    },
+    {
+      "year": 2024,
+      "market_cap": 58717965.2,
+      "wage_p10": 14.611594075784776,
+      "wage_median": 25.48287586942724,
+      "wage_p90": 64.2971616972477,
+      "ophnfb": 116.978,
+      "comprnfb": 108.605,
+      "labor_share": 96.35
+    },
+    {
+      "year": 2025,
+      "market_cap": 65740147.16,
+      "wage_p10": 14.557999992370608,
+      "wage_median": 25.670000076293952,
+      "wage_p90": 65.375,
+      "ophnfb": 119.823,
+      "comprnfb": 110.643,
+      "labor_share": 95.643
+    }
+  ]
+}

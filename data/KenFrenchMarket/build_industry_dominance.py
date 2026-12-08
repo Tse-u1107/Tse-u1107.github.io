@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Build yearly industry dominance shares from Ken French section CSVs.
+"""Build monthly industry dominance shares from Ken French section CSVs.
 
 market_value ≈ number_of_firms × average_firm_size
-For each calendar year, use the December (YYYY12) row.
+Use each monthly (YYYYMM) row.
 
 For 49 industries, also parse Siccodes49.txt so each industry carries
 subcategory / example-company lines for treemap tooltips.
@@ -79,15 +79,6 @@ def read_keyed_csv(path: Path) -> tuple[list[str], dict[str, dict[str, float]]]:
     return keys, data
 
 
-def december_key(year: int, firms: dict[str, dict[str, float]]) -> str | None:
-    exact = f"{year}12"
-    if exact in firms:
-        return exact
-    prefix = str(year)
-    candidates = sorted(k for k in firms if k.startswith(prefix) and len(k) == 6)
-    return candidates[-1] if candidates else None
-
-
 def market_value(firms: float, size: float) -> float:
     if firms <= 0 or size <= 0:
         return 0.0
@@ -114,10 +105,10 @@ def build(
     sic_path = BASE_DIR / str(industries) / f"Siccodes{industries}.txt"
     sic_meta = parse_siccodes(sic_path) if sic_path.is_file() else {}
 
-    years: dict[str, dict] = {}
-    for year in range(year0, year1 + 1):
-        date = december_key(year, firms)
-        if date is None or date not in sizes:
+    months: dict[str, dict] = {}
+    for date in sorted(firms):
+        year = int(date[:4])
+        if len(date) != 6 or not year0 <= year <= year1 or date not in sizes:
             continue
         values = {
             k: market_value(firms[date].get(k, 0.0), sizes[date].get(k, 0.0))
@@ -127,11 +118,18 @@ def build(
         if total <= 0:
             continue
         shares = {k: round(values[k] / total * 100, 4) for k in keys}
-        years[str(year)] = {
+        months[date] = {
             "date": date,
             "total": round(total, 2),
             "shares": shares,
         }
+    # Keep December annual snapshots for the event comparison view, which is
+    # intentionally year based. The market-cap charts consume the monthly rows.
+    years = {
+        str(int(date[:4])): row
+        for date, row in months.items()
+        if date.endswith("12")
+    }
 
     industry_rows = []
     for k in keys:
@@ -148,11 +146,12 @@ def build(
     payload = {
         "source": "Ken French industry portfolios",
         "industries_n": industries,
-        "method": "number_of_firms * average_firm_size (December snapshot)",
+        "method": "number_of_firms * average_firm_size (monthly snapshot)",
         "total_unit": "millions of dollars",
         "siccodes": str(sic_path.relative_to(BASE_DIR.parent)) if sic_path.is_file() else None,
         "industries": industry_rows,
         "years": years,
+        "months": months,
     }
 
     output.parent.mkdir(parents=True, exist_ok=True)

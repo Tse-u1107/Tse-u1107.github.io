@@ -3,7 +3,6 @@
   const Y1 = 2025;
   const DOMINANCE_URL = "data/industry_dominance_49.json";
   const LABOR_URL = "data/bls/processed/labor_data.json";
-  const SUB_TIP_LIMIT = 8;
   // Shared time axis so the labor chart and timeline line up when stacked.
   const TIME_W = 1200;
   const TIME_M = { l: 100, r: 40 };
@@ -303,18 +302,6 @@
     return { shares: SH[best], total: TOT[best] };
   };
 
-  function subLines(subs) {
-    if (!subs || !subs.length) return "";
-    const shown = subs.slice(0, SUB_TIP_LIMIT);
-    const extra = subs.length - shown.length;
-    return (
-      `<div class="tip-subs">` +
-      shown.map((s) => `· ${s}`).join("<br>") +
-      (extra > 0 ? `<br>· +${extra} more` : "") +
-      `</div>`
-    );
-  }
-
   const tp = $("tip");
 
   const showTip = (e, h) => {
@@ -355,32 +342,36 @@
   }
 
   function controls() {
-    $("yr").value = st.year;
-    $("yrv").textContent = st.year;
-    seg("indSeg", IND, () => st.ind, (k) => (st.ind = k));
-    seg(
-      "modeSeg",
-      {
-        abs: "Actual",
-        pct: `Change since ${laborBaselineYear(st.ind) ?? "first available year"}`,
-      },
-      () => st.mode,
-      (k) => (st.mode = k)
-    );
+    if ($("yr")) {
+      $("yr").value = st.year;
+      $("yrv").textContent = st.year;
+      seg("indSeg", IND, () => st.ind, (k) => (st.ind = k));
+      seg(
+        "modeSeg",
+        {
+          abs: "Actual",
+          pct: `Change since ${laborBaselineYear(st.ind) ?? "first available year"}`,
+        },
+        () => st.mode,
+        (k) => (st.mode = k)
+      );
+    }
 
-    $("catChips").innerHTML = "";
-    CATS.forEach((c) => {
-      const b = document.createElement("button");
-      b.type = "button";
-      b.className = "chip" + (st.cats.has(c) ? "" : " off");
-      b.innerHTML = `<i style="background:${CC[c]}"></i>${c}`;
-      b.onclick = () => {
-        if (st.cats.has(c)) st.cats.delete(c);
-        else st.cats.add(c);
-        render();
-      };
-      $("catChips").appendChild(b);
-    });
+    if ($("catChips")) {
+      $("catChips").innerHTML = "";
+      CATS.forEach((c) => {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = "chip" + (st.cats.has(c) ? "" : " off");
+        b.innerHTML = `<i style="background:${CC[c]}"></i>${c}`;
+        b.onclick = () => {
+          if (st.cats.has(c)) st.cats.delete(c);
+          else st.cats.add(c);
+          render();
+        };
+        $("catChips").appendChild(b);
+      });
+    }
 
     const sc = $("secChips");
     sc.innerHTML = "";
@@ -396,85 +387,6 @@
       b.innerHTML = `<i style="background:${s.c}"></i>${s.s}`;
       b.onclick = () => pickSector(s.k);
       sc.appendChild(b);
-    });
-  }
-
-  function drawTree() {
-    const y = st.year;
-    const { shares: sh, total: Tmillions } = yearData(y);
-    const Ttrillions = Tmillions / 1e6;
-    const W = 560;
-    const H = 400;
-    const act = active();
-
-    $("treeNote").textContent = `${y} · total ≈ $${Ttrillions.toFixed(1)}T (Ken French 49)`;
-
-    const root = d3
-      .hierarchy({ children: S.map((s) => ({ s, v: sh[s.k] || 0 })) })
-      .sum((d) => d.v || 0)
-      .sort((a, b) => b.value - a.value);
-
-    d3.treemap().size([W, H]).paddingInner(2).round(true)(root);
-
-    const svg = d3.select("#tree").attr("viewBox", `0 0 ${W} ${H}`);
-    svg.selectAll("*").remove();
-
-    const base = yearData(Y0).shares;
-
-    const g = svg
-      .selectAll("g")
-      .data(root.leaves())
-      .join("g")
-      .attr("transform", (d) => `translate(${d.x0},${d.y0})`)
-      .style("cursor", "pointer")
-      .on("click", (e, d) => pickSector(d.data.s.k))
-      .on("mouseleave", hideTip)
-      .on("mousemove", (e, d) => {
-        const s = d.data.s;
-        const p = sh[s.k] || 0;
-        const p0 = base[s.k] || 0;
-        showTip(
-          e,
-          `<b>${s.n}</b> <span class="tip-code">(${s.s})</span><br>` +
-            `$${((p * Ttrillions) / 100).toFixed(2)}T · ${p.toFixed(
-              1
-            )}% of US equity market<br>` +
-            `${p - p0 >= 0 ? "+" : ""}${(p - p0).toFixed(1)} pts since ${Y0}` +
-            subLines(s.subs)
-        );
-      });
-
-    g.append("rect")
-      .attr("width", (d) => d.x1 - d.x0)
-      .attr("height", (d) => d.y1 - d.y0)
-      .attr("rx", 2)
-      .attr("fill", (d) => d.data.s.c)
-      .attr("opacity", (d) => (!act || act.includes(d.data.s.k) ? 1 : 0.22))
-      .attr("stroke", (d) => (st.sector === d.data.s.k ? "var(--ink)" : "none"))
-      .attr("stroke-width", 3);
-
-    g.filter((d) => d.x1 - d.x0 > 52 && d.y1 - d.y0 > 28).each(function (d) {
-      const t = d3.select(this);
-      const big = d.x1 - d.x0 > 120 && d.y1 - d.y0 > 70;
-      const pct = sh[d.data.s.k] || 0;
-      t.append("text")
-        .attr("x", 6)
-        .attr("y", big ? 22 : 16)
-        .attr("fill", "#fff")
-        .attr("font-size", big ? 15 : 11)
-        .attr("font-weight", 600)
-        .attr("opacity", !act || act.includes(d.data.s.k) ? 1 : 0.5)
-        .text(d.data.s.s);
-      if (d.x1 - d.x0 > 52 && d.y1 - d.y0 > 36) {
-        t.append("text")
-          .attr("x", 6)
-          .attr("y", big ? 42 : 30)
-          .attr("fill", "#fff")
-          .attr("font-size", big ? 18 : 11)
-          .attr("font-weight", big ? 700 : 400)
-          .attr("opacity", !act || act.includes(d.data.s.k) ? 1 : 0.5)
-          .text(pct.toFixed(1) + "%");
-      }
     });
   }
 
@@ -843,16 +755,17 @@ ${secs
   function render() {
     if (!S.length) return;
     controls();
-    drawTree();
-    drawLab();
-    drawTl();
-    drawDetail();
+    if ($("lab")) drawLab();
+    if ($("tl")) drawTl();
+    if ($("detail")) drawDetail();
   }
 
-  $("yr").oninput = (e) => {
-    st.year = +e.target.value;
-    render();
-  };
+  if ($("yr")) {
+    $("yr").oninput = (e) => {
+      st.year = +e.target.value;
+      render();
+    };
+  }
   $("reset").onclick = () => {
     st = dflt();
     render();
@@ -884,6 +797,6 @@ ${secs
     })
     .catch((err) => {
       console.error(err);
-      $("treeNote").textContent = "Could not load visualization data.";
+      if ($("labNote")) $("labNote").textContent = "Could not load visualization data.";
     });
 })();

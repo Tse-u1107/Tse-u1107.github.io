@@ -1,0 +1,371 @@
+{
+  "baselineYear": 1995,
+  "lastYear": 2025,
+  "homePriceMethod": "Annual mean of FHFA national monthly seasonally adjusted purchase-only HPI",
+  "incomeUnit": "2025 dollars",
+  "renterCountsNote": "Millions of renter households; rounded chart estimates from JCHS Figure 3. 2020 omitted by source.",
+  "affordability": [
+    {
+      "year": 1995,
+      "homePriceIndex": 100.0,
+      "realIncomeIndex": 100.0,
+      "priceToIncomeIndex": 100.0,
+      "realMedianIncome2025Dollars": 66990
+    },
+    {
+      "year": 1996,
+      "homePriceIndex": 102.94,
+      "realIncomeIndex": 101.48,
+      "priceToIncomeIndex": 101.44,
+      "realMedianIncome2025Dollars": 67980
+    },
+    {
+      "year": 1997,
+      "homePriceIndex": 105.87,
+      "realIncomeIndex": 103.58,
+      "priceToIncomeIndex": 102.21,
+      "realMedianIncome2025Dollars": 69390
+    },
+    {
+      "year": 1998,
+      "homePriceIndex": 110.97,
+      "realIncomeIndex": 107.37,
+      "priceToIncomeIndex": 103.35,
+      "realMedianIncome2025Dollars": 71930
+    },
+    {
+      "year": 1999,
+      "homePriceIndex": 117.72,
+      "realIncomeIndex": 110.11,
+      "priceToIncomeIndex": 106.91,
+      "realMedianIncome2025Dollars": 73760
+    },
+    {
+      "year": 2000,
+      "homePriceIndex": 125.58,
+      "realIncomeIndex": 109.81,
+      "priceToIncomeIndex": 114.36,
+      "realMedianIncome2025Dollars": 73560
+    },
+    {
+      "year": 2001,
+      "homePriceIndex": 134.25,
+      "realIncomeIndex": 108.0,
+      "priceToIncomeIndex": 124.31,
+      "realMedianIncome2025Dollars": 72350
+    },
+    {
+      "year": 2002,
+      "homePriceIndex": 143.69,
+      "realIncomeIndex": 107.14,
+      "priceToIncomeIndex": 134.12,
+      "realMedianIncome2025Dollars": 71770
+    },
+    {
+      "year": 2003,
+      "homePriceIndex": 154.66,
+      "realIncomeIndex": 107.2,
+      "priceToIncomeIndex": 144.28,
+      "realMedianIncome2025Dollars": 71810
+    },
+    {
+      "year": 2004,
+      "homePriceIndex": 169.19,
+      "realIncomeIndex": 107.03,
+      "priceToIncomeIndex": 158.07,
+      "realMedianIncome2025Dollars": 71700
+    },
+    {
+      "year": 2005,
+      "homePriceIndex": 186.8,
+      "realIncomeIndex": 108.69,
+      "priceToIncomeIndex": 171.87,
+      "realMedianIncome2025Dollars": 72810
+    },
+    {
+      "year": 2006,
+      "homePriceIndex": 197.65,
+      "realIncomeIndex": 109.9,
+      "priceToIncomeIndex": 179.85,
+      "realMedianIncome2025Dollars": 73620
+    },
+    {
+      "year": 2007,
+      "homePriceIndex": 197.42,
+      "realIncomeIndex": 111.67,
+      "priceToIncomeIndex": 176.79,
+      "realMedianIncome2025Dollars": 74810
+    },
+    {
+      "year": 2008,
+      "homePriceIndex": 181.32,
+      "realIncomeIndex": 107.87,
+      "priceToIncomeIndex": 168.1,
+      "realMedianIncome2025Dollars": 72260
+    },
+    {
+      "year": 2009,
+      "homePriceIndex": 170.63,
+      "realIncomeIndex": 107.17,
+      "priceToIncomeIndex": 159.22,
+      "realMedianIncome2025Dollars": 71790
+    },
+    {
+      "year": 2010,
+      "homePriceIndex": 165.8,
+      "realIncomeIndex": 104.66,
+      "priceToIncomeIndex": 158.43,
+      "realMedianIncome2025Dollars": 70110
+    },
+    {
+      "year": 2011,
+      "homePriceIndex": 158.73,
+      "realIncomeIndex": 103.1,
+      "priceToIncomeIndex": 153.95,
+      "realMedianIncome2025Dollars": 69070
+    },
+    {
+      "year": 2012,
+      "homePriceIndex": 163.04,
+      "realIncomeIndex": 103.1,
+      "priceToIncomeIndex": 158.13,
+      "realMedianIncome2025Dollars": 69070
+    },
+    {
+      "year": 2013,
+      "homePriceIndex": 174.32,
+      "realIncomeIndex": 106.99,
+      "priceToIncomeIndex": 162.94,
+      "realMedianIncome2025Dollars": 71670
+    },
+    {
+      "year": 2014,
+      "homePriceIndex": 182.78,
+      "realIncomeIndex": 105.63,
+      "priceToIncomeIndex": 173.04,
+      "realMedianIncome2025Dollars": 70760
+    },
+    {
+      "year": 2015,
+      "homePriceIndex": 192.18,
+      "realIncomeIndex": 111.34,
+      "priceToIncomeIndex": 172.6,
+      "realMedianIncome2025Dollars": 74590
+    },
+    {
+      "year": 2016,
+      "homePriceIndex": 202.97,
+      "realIncomeIndex": 115.29,
+      "priceToIncomeIndex": 176.06,
+      "realMedianIncome2025Dollars": 77230
+    },
+    {
+      "year": 2017,
+      "homePriceIndex": 215.4,
+      "realIncomeIndex": 117.33,
+      "priceToIncomeIndex": 183.59,
+      "realMedianIncome2025Dollars": 78600
+    },
+    {
+      "year": 2018,
+      "homePriceIndex": 228.53,
+      "realIncomeIndex": 118.85,
+      "priceToIncomeIndex": 192.28,
+      "realMedianIncome2025Dollars": 79620
+    },
+    {
+      "year": 2019,
+      "homePriceIndex": 240.08,
+      "realIncomeIndex": 127.36,
+      "priceToIncomeIndex": 188.5,
+      "realMedianIncome2025Dollars": 85320
+    },
+    {
+      "year": 2020,
+      "homePriceIndex": 258.84,
+      "realIncomeIndex": 124.78,
+      "priceToIncomeIndex": 207.43,
+      "realMedianIncome2025Dollars": 83590
+    },
+    {
+      "year": 2021,
+      "homePriceIndex": 301.6,
+      "realIncomeIndex": 124.3,
+      "priceToIncomeIndex": 242.63,
+      "realMedianIncome2025Dollars": 83270
+    },
+    {
+      "year": 2022,
+      "homePriceIndex": 341.56,
+      "realIncomeIndex": 121.6,
+      "priceToIncomeIndex": 280.89,
+      "realMedianIncome2025Dollars": 81460
+    },
+    {
+      "year": 2023,
+      "homePriceIndex": 357.1,
+      "realIncomeIndex": 126.48,
+      "priceToIncomeIndex": 282.33,
+      "realMedianIncome2025Dollars": 84730
+    },
+    {
+      "year": 2024,
+      "homePriceIndex": 376.19,
+      "realIncomeIndex": 127.2,
+      "priceToIncomeIndex": 295.75,
+      "realMedianIncome2025Dollars": 85210
+    },
+    {
+      "year": 2025,
+      "homePriceIndex": 387.42,
+      "realIncomeIndex": 130.56,
+      "priceToIncomeIndex": 296.74,
+      "realMedianIncome2025Dollars": 87460
+    }
+  ],
+  "renterCostBurden": [
+    {
+      "year": 2001,
+      "severe": 7.6,
+      "moderate": 7.2,
+      "total": 14.8
+    },
+    {
+      "year": 2002,
+      "severe": 7.8,
+      "moderate": 7.2,
+      "total": 15.0
+    },
+    {
+      "year": 2003,
+      "severe": 8.2,
+      "moderate": 7.5,
+      "total": 15.7
+    },
+    {
+      "year": 2004,
+      "severe": 8.5,
+      "moderate": 7.8,
+      "total": 16.3
+    },
+    {
+      "year": 2005,
+      "severe": 9.1,
+      "moderate": 8.1,
+      "total": 17.2
+    },
+    {
+      "year": 2006,
+      "severe": 9.0,
+      "moderate": 8.1,
+      "total": 17.1
+    },
+    {
+      "year": 2007,
+      "severe": 9.0,
+      "moderate": 8.1,
+      "total": 17.1
+    },
+    {
+      "year": 2008,
+      "severe": 9.4,
+      "moderate": 8.3,
+      "total": 17.7
+    },
+    {
+      "year": 2009,
+      "severe": 10.2,
+      "moderate": 8.7,
+      "total": 18.9
+    },
+    {
+      "year": 2010,
+      "severe": 10.9,
+      "moderate": 9.1,
+      "total": 20.0
+    },
+    {
+      "year": 2011,
+      "severe": 11.4,
+      "moderate": 9.3,
+      "total": 20.7
+    },
+    {
+      "year": 2012,
+      "severe": 11.2,
+      "moderate": 9.5,
+      "total": 20.7
+    },
+    {
+      "year": 2013,
+      "severe": 11.2,
+      "moderate": 9.6,
+      "total": 20.8
+    },
+    {
+      "year": 2014,
+      "severe": 11.5,
+      "moderate": 9.8,
+      "total": 21.3
+    },
+    {
+      "year": 2015,
+      "severe": 11.2,
+      "moderate": 9.8,
+      "total": 21.0
+    },
+    {
+      "year": 2016,
+      "severe": 11.0,
+      "moderate": 9.8,
+      "total": 20.8
+    },
+    {
+      "year": 2017,
+      "severe": 10.8,
+      "moderate": 9.7,
+      "total": 20.5
+    },
+    {
+      "year": 2018,
+      "severe": 10.9,
+      "moderate": 9.9,
+      "total": 20.8
+    },
+    {
+      "year": 2019,
+      "severe": 10.5,
+      "moderate": 9.9,
+      "total": 20.4
+    },
+    {
+      "year": 2021,
+      "severe": 11.7,
+      "moderate": 9.9,
+      "total": 21.6
+    },
+    {
+      "year": 2022,
+      "severe": 12.1,
+      "moderate": 10.3,
+      "total": 22.4
+    },
+    {
+      "year": 2023,
+      "severe": 12.2,
+      "moderate": 10.4,
+      "total": 22.6
+    },
+    {
+      "year": 2024,
+      "severe": 12.1,
+      "moderate": 10.7,
+      "total": 22.8
+    }
+  ],
+  "sources": [
+    "FHFA House Price Index monthly purchase-only national series",
+    "U.S. Census Bureau real median household income via FRED series MEHOINUSA672N",
+    "Harvard Joint Center for Housing Studies, America's Rental Housing 2026, Figure 3"
+  ]
+}

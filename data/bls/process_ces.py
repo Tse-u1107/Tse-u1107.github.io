@@ -129,7 +129,7 @@ def read_monthly(input_path: Path, year0: int, year1: int):
             "footnote_codes": ",".join(footnotes),
         }
 
-    return annual, seen_series
+    return annual, seen_series, observations
 
 
 def write_csv(path: Path, fieldnames: list[str], rows: list[dict[str, object]]) -> None:
@@ -142,7 +142,7 @@ def write_csv(path: Path, fieldnames: list[str], rows: list[dict[str, object]]) 
 def main() -> None:
     args = parse_args()
     args.output_dir.mkdir(parents=True, exist_ok=True)
-    annual, seen_series = read_monthly(args.input, args.year0, args.year1)
+    annual, seen_series, monthly = read_monthly(args.input, args.year0, args.year1)
 
     group_rows: list[dict[str, object]] = []
     group_values: dict[str, dict[int, dict[str, float | None]]] = defaultdict(dict)
@@ -177,6 +177,21 @@ def main() -> None:
         for bls_group, french_industries in FRENCH_INDUSTRIES_BY_BLS_GROUP.items()
         for french in french_industries
     }
+    monthly_series = {}
+    monthly_employment = {}
+    for french, bls_group in french_to_group.items():
+        monthly_series[french] = [
+            {"date": f"{year}-{month:02d}-01", "hr": months[month][0]}
+            for (group, measure, year), months in sorted(monthly.items())
+            if group == bls_group and measure == "hourly_earnings"
+            for month in sorted(months)
+        ]
+        monthly_employment[french] = [
+            {"date": f"{year}-{month:02d}-01", "emp": months[month][0] / 1000}
+            for (group, measure, year), months in sorted(monthly.items())
+            if group == bls_group and measure == "employment"
+            for month in sorted(months)
+        ]
     french_rows: list[dict[str, object]] = []
     chart_series: dict[str, list[dict[str, object]]] = {}
     for french, bls_group in french_to_group.items():
@@ -219,6 +234,8 @@ def main() -> None:
         "annual_method": "Mean of the 12 seasonally adjusted monthly values; incomplete calendar years are null.",
         "units": {"emp": "millions of jobs", "hr": "dollars per hour", "wk": "dollars per week"},
         "series": chart_series,
+        "monthly_hourly_series": monthly_series,
+        "monthly_employment_series": monthly_employment,
         "french_to_bls_group": french_to_group,
         "unmatched_french_industries": UNMATCHED_FRENCH_INDUSTRIES,
         "series_ids_found": sorted(seen_series),
