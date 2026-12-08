@@ -36,66 +36,63 @@
         <div>
           <b>1 · Where the value sits</b>
           <p>
-            The treemap sizes each Ken French industry by its share of US equity
-            market value (firms × average firm size) in the chosen year. Hover
-            for SIC subcategories.
+            Monthly market-value estimates cover Ken French’s 49 industries.
+            Brush the lower strip to choose a date range; hover over the area
+            chart to update the treemap to that month. Use Industry filter to
+            move industries into or out of the gray “other” group.
           </p>
         </div>
         <div>
           <b>2 · What workers got</b>
           <p>
-            The line chart uses annual BLS employment and pay for each mapped
-            industry group. Earnings begin in 2007.
+            Compare monthly BLS average hourly earnings by mapped industry,
+            including change since 2007 or the full trend. Section 3 compares
+            real hourly wages across percentiles; monthly employment is in
+            Section 6.
           </p>
         </div>
         <button class="reset" id="go" type="button">Start exploring</button>
       </div>
 
-      <div class="bar">
-        <span class="grp-label">Industry filter</span>
-        <button class="reset" id="reset" type="button">Reset</button>
-      </div>
-      <div class="chips" id="secChips" aria-label="Sector selector"></div>
-
       <div class="views">
         <section class="pan pan-stock">
           <header>
-            <h2>How has the US' total market cap moved since 1995?</h2>
+            <h2>1 · Where the value sits</h2>
             <small id="stockNote"></small>
           </header>
           <p class="note">
             The treemap &amp; area chart use monthly Ken French snapshots of US equity market value (firms × average firm size). Hover for SIC subcategories.
           </p>
-          <small class="stock-range-hint">Drag the lower timeline to focus a date range; the treemap shows its ending month.</small>
+          <small class="stock-range-hint">Drag the lower timeline to focus a date range. Hover over the area chart to update the treemap to that month; it returns to the range end when you leave.</small>
           <div class="bar bar-inline">
-            <label class="grp" for="stockMonth">
-              <span>Month</span>
-              <input type="range" id="stockMonth" min="0" max="0" value="0" />
-              <span class="yr" id="stockMonthValue"></span>
-            </label>
+            <button class="reset" id="industryFilterToggle" type="button" aria-expanded="false" aria-controls="industryFilterPanel">Industry filter</button>
             <label class="grp" for="stockDetail">
               <span>Industries in detail</span>
               <input type="range" id="stockDetail" min="8" max="49" value="8" />
               <span class="yr" id="stockDetailValue">8</span>
             </label>
           </div>
+          <div id="industryFilterPanel" class="industry-filter-panel" hidden>
+            <div class="industry-filter-heading">
+              <span class="grp-label">Select industries</span>
+              <button class="reset" id="reset" type="button">Reset</button>
+            </div>
+            <div class="chips" id="secChips" aria-label="Sector selector"></div>
+          </div>
           <div class="stock-hcollate">
             <svg id="stock-areaChart" aria-label="Stacked area chart of market-cap composition"></svg>
             <svg id="stock-context" aria-label="Brush to select a market-cap date range"></svg>
             <svg id="stock-treeMap" aria-label="Market-cap treemap"></svg>
           </div>
+          <p class="climax-source">Source: Kenneth R. French Data Library, <a href="https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/Data_Library/det_49_ind_port.html">49 Industry Portfolios</a>. The market-value estimate multiplies the monthly number of firms by average firm size for each industry; it is a portfolio-based estimate.</p>
         </section>
 
         <section class="pan pan-lives">
           <header>
-            <h2>How did it translate into public's lives?</h2>
+            <h2>2 · What workers got</h2>
             <small id="wageNote"></small>
           </header>
           <div class="wage-vcollate">
-            <h3>Monthly employment by industry</h3>
-            <small id="employment2Note"></small>
-            <div id="employment2Legend" class="chips wage-legend" aria-label="Monthly employment series legend"></div>
-            <svg id="time-employmentLine" aria-label="Monthly employment by broad industry"></svg>
             <div class="bar bar-inline">
               <div class="grp">
                 <span>Industry hourly wages</span>
@@ -105,17 +102,24 @@
             </div>
             <div id="wageLegend" class="chips wage-legend" aria-label="Wage series legend"></div>
             <svg id="time-wageLine" aria-label="Industry hourly earnings chart"></svg>
+            <p class="climax-source">Source: U.S. Bureau of Labor Statistics, <a href="https://www.bls.gov/ces/data/employment-and-earnings.htm">Current Employment Statistics (CES), Employment and Earnings</a>. Average hourly earnings are monthly CES estimates for all employees, seasonally adjusted, mapped from detailed industries to broad industry groups.</p>
           </div>
         </section>
 
         <section class="pan pan-everyone">
           <header>
-            <h2>But, was it the same for everyone?</h2>
+            <h2>3 · Was it the same for everyone?</h2>
             <small id="percentileNote"></small>
           </header>
           <div class="wage-percentile-chart">
             <h3>Hourly wages by the average</h3>
             <p class="note">Annual hourly wages in 2025 dollars, from the 10th to the 90th percentile.</p>
+            <div class="bar bar-inline">
+              <div class="grp">
+                <span>Percentile wage view</span>
+                <div class="seg" id="wage-percentileView" role="group" aria-label="Percentile wage chart view"></div>
+              </div>
+            </div>
             <div id="wage-percentileLegend" class="chips wage-legend" aria-label="Wage percentile legend"></div>
             <svg id="wage-percentileLine" aria-label="Real hourly wage trends for the 10th through 90th percentiles"></svg>
           </div>
@@ -123,10 +127,10 @@
 
         <section class="pan pan-outlook">
           <header>
-            <h2>Is it significant? Where are we going?</h2>
+            <h2>4 · Where lifestyle quality starts to break</h2>
           </header>
           <div class="climax-content">
-            <p class="climax-lede">4 · The squeeze in housing: home prices have moved away from typical household buying power, while nearly half of renters are cost-burdened.</p>
+            <p class="climax-lede">Home prices have moved away from typical household buying power, while nearly half of renters are cost-burdened.</p>
             <div class="climax-facts">
               <div><strong>297</strong><span>Home-price growth relative to real median household income, index 1995 = 100 (2025).</span></div>
               <div><strong>49%</strong><span>Of renter households were cost-burdened in 2024, up 8.8 percentage points since 2001.</span></div>
@@ -234,7 +238,7 @@
 
         <section class="pan pan-wealth">
           <header>
-            <h2>Who actually captured America’s growing wealth?</h2>
+            <h2>5 · Who actually captured America’s growing wealth?</h2>
             <small id="wealthNote"></small>
           </header>
           <p class="note">Compare the wealth of the top 1% with the combined bottom 90%. The bottom 90% line adds the bottom 50% and middle 40% series.</p>
@@ -243,6 +247,7 @@
             <p><strong>Bottom 90%:</strong> about $8.0T to $57.7T over the same period. The top 1% series grew roughly 13×; the bottom 90% about 7×.</p>
           </div>
           <svg id="wealth-shareLine" aria-label="Quarterly wealth of the top 1 percent and bottom 90 percent"></svg>
+          <p class="climax-source">Sources: Board of Governors of the Federal Reserve System, <a href="https://fred.stlouisfed.org/series/WFRBLT01026">Net Worth Held by the Top 1% (WFRBLT01026)</a>, <a href="https://fred.stlouisfed.org/series/WFRBLN40080">Net Worth Held by the 50th–90th Percentiles (WFRBLN40080)</a>, and <a href="https://fred.stlouisfed.org/series/WFRBLB50107">Net Worth Held by the Bottom 50% (WFRBLB50107)</a>, via FRED. Bottom 90% combines the latter two series; values are quarterly and in millions of dollars before display conversion to trillions.</p>
           <h3>Wealth by group</h3>
           <div class="wealth-small-multiples">
             <div><h4>Bottom 50%</h4><svg id="wealth-bottom50" aria-label="Quarterly wealth of the bottom 50 percent"></svg></div>
@@ -252,6 +257,19 @@
         </section>
       </div>
     </div>
+
+    <section class="pan pan-lives supplementary-data">
+      <header>
+        <h2>6 · Supplementary data</h2>
+      </header>
+      <div class="wage-vcollate">
+        <h3>Monthly employment by industry</h3>
+        <small id="employment2Note"></small>
+        <div id="employment2Legend" class="chips wage-legend" aria-label="Monthly employment series legend"></div>
+        <svg id="time-employmentLine" aria-label="Monthly employment by broad industry"></svg>
+        <p class="climax-source">Source: U.S. Bureau of Labor Statistics, <a href="https://www.bls.gov/ces/data/employment-and-earnings.htm">Current Employment Statistics (CES), Employment and Earnings</a>. Monthly seasonally adjusted employment series are grouped into broad industries; BLS industry definitions do not map one-to-one to Ken French’s 49 industries.</p>
+      </div>
+    </section>
 
     <div id="tip" role="tooltip"></div>
     <script src="js/theme.js"></script>

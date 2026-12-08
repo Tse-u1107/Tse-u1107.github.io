@@ -199,6 +199,7 @@ input[type="range"] {
   padding: 3px 10px;
   font-size: 12.5px;
 }
+.chip[hidden] { display: none !important; }
 
 .chip i {
   width: 9px;
@@ -397,6 +398,16 @@ input[type="range"] {
   border-top: 0;
   border-bottom: 1px solid var(--line);
 }
+
+.industry-filter-panel[hidden] { display: none !important; }
+.industry-filter-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 8px;
+}
+.industry-filter-panel .chips { margin-bottom: 10px; }
 
 .pan {
   background: var(--pan);

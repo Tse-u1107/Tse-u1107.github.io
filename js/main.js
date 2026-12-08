@@ -299,7 +299,7 @@
 
   const dflt = () => ({
     year: 2025,
-    sector: null,
+    sectors: new Set(),
     ind: "emp",
     mode: "abs",
     event: null,
@@ -310,8 +310,8 @@
   const $ = (id) => document.getElementById(id);
 
   const active = () =>
-    st.sector
-      ? [st.sector]
+    st.sectors.size
+      ? Array.from(st.sectors)
       : st.event
         ? EV.find((e) => e.id === st.event).sec
         : null;
@@ -357,7 +357,8 @@
   };
 
   function pickSector(k) {
-    st.sector = st.sector === k ? null : k;
+    if (st.sectors.has(k)) st.sectors.delete(k);
+    else st.sectors.add(k);
     render();
   }
 
@@ -418,10 +419,11 @@
       b.title = s.n;
       b.className =
         "chip" +
-        (st.sector === s.k ? " on" : "") +
+        (st.sectors.has(s.k) ? " on" : "") +
         (act && !act.includes(s.k) ? " off" : "");
       b.innerHTML = `<i style="background:${s.c}"></i>${s.s}`;
-      b.onclick = () => pickSector(s.k);
+      b.setAttribute("aria-pressed", String(st.sectors.has(s.k)));
+      b.onclick = () => window.toggleStockIndustry ? window.toggleStockIndustry(s.k) : pickSector(s.k);
       sc.appendChild(b);
     });
   }
@@ -628,10 +630,9 @@
         hideTip();
       });
 
-    $("mapNote").textContent = st.sector
-      ? LABOR_MAPPING[st.sector]
-        ? `${SK[st.sector].n} uses the BLS ${LABOR_MAPPING[st.sector]} aggregate. This is a broad industry match.`
-        : `${SK[st.sector].n} has no matching series in the selected BLS payroll groups.`
+    const selectedSectorNames = Array.from(st.sectors).map((k) => SK[k]?.n).filter(Boolean);
+    $("mapNote").textContent = selectedSectorNames.length
+      ? `${selectedSectorNames.join(", ")} selected; mapped BLS lines use broad industry aggregates.`
       : "BLS CES annual averages. Mapped French industries share their broader BLS group series; earnings begin in 2007. Agriculture and Other have no BLS match.";
   }
 
@@ -641,7 +642,7 @@
     const m = { l: TIME_M.l, r: TIME_M.r };
     const x = d3.scaleLinear([Y0, Y1], [m.l, W - m.r]);
     const lane = (c) => 28 + CATS.indexOf(c) * 38;
-    const act = st.sector;
+    const act = st.sectors.size === 1 ? Array.from(st.sectors)[0] : null;
 
     const svg = d3.select("#tl").attr("viewBox", `0 0 ${W} ${H}`);
     svg.attr("class", "tl");
@@ -760,7 +761,7 @@
     const yb = Math.max(Y0, e.y0 - 1);
     const ya = Math.min(Y1, e.y1 + 1);
     const secs =
-      st.sector && e.sec.includes(st.sector) ? [st.sector] : e.sec;
+      st.sectors.size === 1 && e.sec.includes(Array.from(st.sectors)[0]) ? [Array.from(st.sectors)[0]] : e.sec;
     const shB = yearData(yb).shares;
     const shA = yearData(ya).shares;
 
@@ -806,6 +807,7 @@ ${secs
   $("reset").onclick = () => {
     st = dflt();
     render();
+    window.resetStockIndustries?.();
   };
   $("go").onclick = () => {
     $("intro").style.display = "none";

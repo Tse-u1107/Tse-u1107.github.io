@@ -2,9 +2,10 @@
   const PERCENTILE_URL =
     "data/fred/Real hourly wage (2025$) - Hourly wage percentiles - Time Series.csv";
   const PERCENTILE_COLORS = { 10: "#d0457a", 50: "#2f6fdb", 90: "#e07b1f" };
-  const visiblePercentiles = new Set([10, 50, 90]);
+  const visiblePercentiles = new Set([10, 20, 30, 40, 50, 60, 70, 80, 90]);
   const $ = (id) => document.getElementById(id);
   let percentiles = [];
+  let percentileView = "since2007";
 
   function tooltip(e, html) {
     const tip = $("tip");
@@ -50,7 +51,7 @@
     const legend = $("wage-percentileLegend");
     if (!legend) return;
     legend.innerHTML = "";
-    [10, 20, 30, 40, 50, 60, 70, 80, 90].forEach((p) => {
+    [90, 80, 70, 60, 50, 40, 30, 20, 10].forEach((p) => {
       const fixed = Boolean(PERCENTILE_COLORS[p]);
       const item = document.createElement(fixed ? "span" : "button");
       if (!fixed) {
@@ -71,7 +72,75 @@
     });
   }
 
+  function drawPercentileViewButtons() {
+    const host = $("wage-percentileView");
+    if (!host) return;
+    host.replaceChildren();
+    [["since2007", "Change since 2007"], ["since1992", "Change since 1992"], ["trend", "Trend"]].forEach(([key, label]) => {
+      const button = document.createElement("button");
+      button.type = "button";
+      button.textContent = label;
+      button.className = percentileView === key ? "on" : "";
+      button.setAttribute("aria-pressed", String(percentileView === key));
+      button.onclick = () => {
+        percentileView = key;
+        drawPercentileViewButtons();
+        drawPercentileChart();
+      };
+      host.appendChild(button);
+    });
+  }
+
   function drawPercentileChart() {
+    if (percentileView !== "trend") drawPercentileDumbbell();
+    else drawPercentileTrend();
+  }
+
+  function drawPercentileDumbbell() {
+    if (!percentiles.length) return;
+    const svg = d3.select("#wage-percentileLine");
+    if (!svg.node()) return;
+    const r = svg.node().getBoundingClientRect();
+    const W = Math.max(520, Math.round(r.width));
+    const margin = { l: 72, r: 48, t: 26, b: 38 };
+    const rows = [90, 80, 70, 60, 50, 40, 30, 20, 10].filter((p) => visiblePercentiles.has(p));
+    const H = Math.max(260, margin.t + margin.b + rows.length * 30);
+    svg.attr("viewBox", `0 0 ${W} ${H}`).selectAll("*").remove();
+    const startYear = percentileView === "since1992" ? 1992 : 2007;
+    const start = percentiles.find((row) => row.year === startYear) || percentiles.find((row) => row.year > startYear) || percentiles[0];
+    const end = percentiles.at(-1);
+    const values = rows.flatMap((p) => [start.values[p], end.values[p]]).filter(Number.isFinite);
+    const xMin = d3.min(values), xMax = d3.max(values);
+    const x = d3.scaleLinear([xMin * 0.96, xMax * 1.04], [margin.l, W - margin.r]).nice();
+    const y = d3.scalePoint(rows, [margin.t + 8, H - margin.b - 8]).padding(0.5);
+    svg.append("g").attr("class", "grid").attr("transform", `translate(0,${H - margin.b})`)
+      .call(d3.axisBottom(x).ticks(6).tickSize(-(H - margin.t - margin.b)).tickFormat(""));
+    svg.selectAll(".grid .domain").remove();
+    svg.selectAll(".grid line").attr("stroke", "var(--line)");
+    svg.append("g").attr("class", "axis").attr("transform", `translate(0,${H - margin.b})`)
+      .call(d3.axisBottom(x).ticks(6).tickFormat((v) => `$${v}`));
+    svg.append("g").attr("class", "axis").attr("transform", `translate(${margin.l},0)`)
+      .call(d3.axisLeft(y).tickSize(0).tickFormat((p) => `${p}th`)).call((g) => g.select(".domain").remove());
+
+    const series = rows.map((p) => ({ p, a: start.values[p], b: end.values[p], color: PERCENTILE_COLORS[p] || "#aeb4bd" }))
+      .filter((d) => Number.isFinite(d.a) && Number.isFinite(d.b));
+    const g = svg.selectAll("g.percentile-dumbbell").data(series).join("g").attr("class", "percentile-dumbbell")
+      .on("mousemove", (e, d) => tooltip(e, `<b>${d.p}th percentile · Real hourly wage (2025$)</b><br>${start.year}: $${d.a.toFixed(2)}/hr<br>${end.year}: $${d.b.toFixed(2)}/hr<br>Change: ${d.b >= d.a ? "+" : "−"}$${Math.abs(d.b - d.a).toFixed(2)}`))
+      .on("mouseleave", hideTip);
+    g.append("line").attr("x1", (d) => x(d.a)).attr("x2", (d) => x(d.b)).attr("y1", (d) => y(d.p)).attr("y2", (d) => y(d.p))
+      .attr("stroke", (d) => d.color).attr("stroke-width", 3).attr("stroke-linecap", "round").attr("opacity", 0.55);
+    g.append("circle").attr("cx", (d) => x(d.a)).attr("cy", (d) => y(d.p)).attr("r", 5).attr("fill", "var(--pan)").attr("stroke", (d) => d.color).attr("stroke-width", 2.5);
+    g.append("circle").attr("cx", (d) => x(d.b)).attr("cy", (d) => y(d.p)).attr("r", 5).attr("fill", (d) => d.color).attr("stroke", "var(--pan)").attr("stroke-width", 1.5);
+    g.append("text").attr("x", (d) => x(d.b) + 8).attr("y", (d) => y(d.p) + 4).attr("fill", "var(--mut)").attr("font-size", 11)
+      .text((d) => `$${d.b >= d.a ? "+" : "−"}${Math.abs(d.b - d.a).toFixed(1)}`);
+    const legend = svg.append("g").attr("transform", `translate(${margin.l}, 10)`);
+    [[start.year, "var(--mut)"], [end.year, "var(--ink)"]].forEach(([year, color], i) => {
+      legend.append("circle").attr("cx", i * 68).attr("cy", 0).attr("r", 4).attr("fill", color);
+      legend.append("text").attr("x", i * 68 + 9).attr("y", 4).attr("fill", "var(--mut)").attr("font-size", 10).text(year);
+    });
+  }
+
+  function drawPercentileTrend() {
     if (!percentiles.length) return;
     const svg = d3.select("#wage-percentileLine");
     if (!svg.node()) return;
@@ -197,6 +266,7 @@
   }
 
   drawPercentileLegend();
+  drawPercentileViewButtons();
   fetch(PERCENTILE_URL)
     .then((r) => {
       if (!r.ok) throw new Error("Failed to load wage percentile data");

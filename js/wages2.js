@@ -21,7 +21,7 @@
   let annualByGroup = new Map();
   let activeIndustry = null;
   let activeEmployment = null;
-  let viewMode = "line"; // "line" | "dumbbell"
+  let viewMode = "dumbbell"; // "dumbbell" | "line"
   let endYear = START_YEAR;
 
   function tip(e, html) {
@@ -43,8 +43,8 @@
     if (!host) return;
     host.innerHTML = "";
     [
-      ["line", "Trend"],
       ["dumbbell", "Change since 2007"],
+      ["line", "Trend"],
     ].forEach(([key, label]) => {
       const b = document.createElement("button");
       b.type = "button";
