@@ -118,6 +118,7 @@
 
     const dates = rows.flatMap((s) => s.points.map((p) => new Date(p.date)));
     const x = d3.scaleTime(d3.extent(dates), [M.l, W - M.r]);
+    addEventStrips(svg, x, M.t, H - M.b, { timeScale: true });
     const ymax = d3.max(rows, (s) => d3.max(s.points, (p) => p.hr)) * 1.05;
     const y = d3.scaleLinear([0, ymax], [H - M.b, M.t]).nice();
 
@@ -371,6 +372,7 @@
       s.points.map((p) => new Date(p.date))
     );
     const x = d3.scaleTime(d3.extent(dates), [M.l, W - M.r]);
+    addEventStrips(svg, x, M.t, H - M.b, { timeScale: true });
     const ymax =
       d3.max(employmentRows, (s) => d3.max(s.points, (p) => p.emp)) * 1.05;
     const y = d3.scaleLinear([0, ymax], [H - M.b, M.t]).nice();

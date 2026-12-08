@@ -66,6 +66,41 @@
   // Event sector tags use Ken French 49 short codes.
   const EV = [
     {
+      id: "dotcom-bust", n: "Dot-com bust", y0: 2000, y1: 2002,
+      eventStart: 2000.18, eventEnd: 2002.83, d: "March 2000–October 2002",
+      cat: "Economy", sec: ["Softw", "Hardw", "Chips", "Telcm"],
+      txt: "The technology-heavy Nasdaq peaked in March 2000 and the dot-com bust unfolded through 2002. The shaded window marks the broad market unwind, not a single-day event.",
+      sources: [{ label: "Federal Reserve, Annual Report 2000", url: "https://www.federalreserve.gov/boarddocs/RptCongress/annual00/mpo.pdf" }, { label: "Goldman Sachs, dot-com bubble history", url: "https://www.goldmansachs.com/our-firm/history/moments/2000-dot-com-bubble" }],
+    },
+    {
+      id: "great-recession", n: "Great Recession", y0: 2007, y1: 2009,
+      eventStart: 2007.92, eventEnd: 2009.50, d: "December 2007–June 2009",
+      cat: "Economy", sec: [],
+      txt: "The housing and subprime mortgage crisis developed into the Great Recession, dated by NBER from December 2007 through June 2009.",
+      sources: [{ label: "NBER business cycle dates", url: "https://www.nber.org/research/data/us-business-cycle-expansions-and-contractions" }, { label: "Federal Reserve History: Great Recession", url: "https://www.federalreservehistory.org/essays/great-recession-of-200709" }],
+    },
+    {
+      id: "covid-market-shock", n: "COVID-19 market shock", y0: 2020, y1: 2020,
+      eventStart: 2020.12, eventEnd: 2020.25, d: "February–March 2020",
+      cat: "Economy", sec: [],
+      txt: "The global spread of COVID-19 triggered a rapid equity selloff and exceptional market volatility in February and March 2020.",
+      sources: [{ label: "Federal Reserve Bank of San Francisco, market assessment of COVID-19", url: "https://www.frbsf.org/research-and-insights/publications/economic-letter/2020/05/market-assessment-of-covid-19/" }],
+    },
+    {
+      id: "inflation-rate-shock", n: "Inflation and rate-hike selloff", y0: 2022, y1: 2022,
+      eventStart: 2022.00, eventEnd: 2022.83, d: "January–October 2022",
+      cat: "Economy", sec: [],
+      txt: "High inflation, Federal Reserve rate increases, and geopolitical uncertainty contributed to the 2022 equity selloff.",
+      sources: [{ label: "NAIC, May 2022 equity market decline", url: "https://content.naic.org/sites/default/files/capital-markets-hot-spot-equity-markets-may2022.pdf" }],
+    },
+    {
+      id: "tariff-market-shock", n: "2025 tariff market shock", y0: 2025, y1: 2025,
+      eventStart: 2025.25, eventEnd: 2025.34, d: "April 2–April 11, 2025",
+      cat: "Policy", sec: [],
+      txt: "The April 2 tariff announcement was followed by a sharp market repricing amid uncertainty about trade policy and economic effects.",
+      sources: [{ label: "Federal Reserve Bank of San Francisco, market reactions to tariff announcements", url: "https://www.frbsf.org/wp-content/uploads/el2025-23_5cfd27.pdf" }],
+    },
+    {
       id: "netscape",
       n: "Netscape IPO",
       y0: 1995,
@@ -193,6 +228,7 @@
       ],
     },
   ];
+  window.CURATED_EVENTS = EV;
 
   const CATS = ["Technology", "Economy", "Policy", "Layoffs"];
   const CC = {
@@ -445,6 +481,7 @@
 
     const svg = d3.select("#lab").attr("viewBox", `0 0 ${W} ${H}`);
     svg.selectAll("*").remove();
+    addEventStrips(svg, x, m.t, H - m.b);
 
     const yt = mode === "abs" ? y.ticks(5) : y.ticks(6);
     svg

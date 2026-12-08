@@ -581,6 +581,7 @@ th {
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 14px;
 }
+.climax-grid-single { grid-template-columns: minmax(0, 1fr); }
 .climax-chart-panel {
   min-width: 0;
   padding: 12px;
@@ -618,8 +619,25 @@ th {
 .climax-axis text { fill: var(--mut); font-size: 10px; }
 .climax-axis path, .climax-axis line { stroke: var(--line); }
 .climax-gridlines line { stroke: var(--line); stroke-opacity: .65; }
+.event-strip { opacity: .32; }
+:root { --event-fill: #8292a3; --event-edge: #64748b; }
+:root[data-theme="dark"] { --event-fill: #a8b5c4; --event-edge: #c4cfdb; }
 .climax-label { font-size: 10px; font-weight: 600; }
 .climax-gap-label { fill: var(--mut); font-size: 9px; }
+.climax-section-heading {
+  margin: 26px 0 4px;
+  font: 600 22px/1.2 "Newsreader", Georgia, serif;
+}
+.climax-facts-food { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.climax-facts-health { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.climax-facts-financial { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.climax-facts-education { grid-template-columns: minmax(0, 1fr); max-width: 32rem; }
+.climax-break-label { fill: var(--mut); font-size: 9px; }
+@media (max-width: 600px) {
+  .climax-facts-food { grid-template-columns: 1fr; }
+  .climax-facts-health { grid-template-columns: 1fr; }
+  .climax-facts-financial { grid-template-columns: 1fr; }
+}
 
 @media (max-width: 900px) {
   .climax-grid { grid-template-columns: 1fr; }

@@ -13,7 +13,7 @@
       href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500;6..72,700&family=IBM+Plex+Sans:wght@400;500;600&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/style.css?v=event-strips" />
     <script src="https://cdn.jsdelivr.net/npm/d3@7"></script>
   </head>
   <body>
@@ -148,6 +148,87 @@
                 <p class="climax-source">Source: <a href="https://www.jchs.harvard.edu/sites/default/files/reports/files/Harvard_JCHS_Americas_Rental_Housing_2026.pdf">Harvard Joint Center for Housing Studies, America’s Rental Housing 2026, Figure 3</a>, based on Census ACS 1-year estimates. Chart counts are rounded to 0.1 million; 2020 is omitted by the source due to pandemic data collection problems. Rounded components may differ slightly from the report’s text totals.</p>
               </section>
             </div>
+            <h3 class="climax-section-heading">Food &amp; poverty</h3>
+            <p class="climax-lede">Food insecurity has climbed since its 2021 low, while the Supplemental Poverty Measure rose as pandemic-era support receded. The two measures capture different parts of household strain.</p>
+            <div class="climax-facts climax-facts-food">
+              <div><strong>13.7%</strong><span>Of U.S. households were food-insecure in 2024, up 3.5 percentage points from 2021.</span></div>
+              <div><strong>13.1%</strong><span>Of people were below the Supplemental Poverty Measure in 2025, 5.4 points above its 2021 low.</span></div>
+            </div>
+            <div class="climax-grid">
+              <section class="climax-chart-panel">
+                <h3>Food insecurity rose after the pandemic low</h3>
+                <p class="note">Share of U.S. households reporting food insecurity and very low food security. The dashed 1995–2000 points are approximate adjusted legacy estimates; the break marks the current annual series beginning in 2001.</p>
+                <div id="climax-foodLegend" class="climax-legend" aria-label="Food insecurity chart legend"></div>
+                <svg id="climax-food" role="img" aria-label="U.S. household food insecurity and very low food security, with a marked series break between 2000 and 2001"></svg>
+                <p class="climax-source">Sources: USDA ERS, <a href="https://ers.usda.gov/media/6990/trends.xlsx">annual trend data, 2001–2024</a>, and <a href="https://www.ers.usda.gov/publications/46605">Household Food Security in the United States, 2000</a>, Figure 1. The early adjusted estimates and the current annual series use different survey designs, so the chart does not connect them across the break.</p>
+              </section>
+              <section class="climax-chart-panel">
+                <h3>The broader poverty measure is back above 13%</h3>
+                <p class="note">Share of people below the Supplemental Poverty Measure (SPM), based on after-tax resources plus noncash benefits, less necessary expenses.</p>
+                <div id="climax-spmLegend" class="climax-legend" aria-label="Supplemental Poverty Measure chart legend"></div>
+                <svg id="climax-spm" role="img" aria-label="U.S. Supplemental Poverty Measure rate from 2009 to 2025, including the pandemic-era low"></svg>
+                <p class="climax-source">Source: U.S. Census Bureau, <a href="https://www.census.gov/library/publications/2026/demo/p60-290.html">Poverty in the United States: 2025, Table 8</a>. This uses the latest published historical estimates, including revised SPM thresholds for 2019–2024; the SPM is distinct from the official poverty measure. See the <a href="https://www.census.gov/newsroom/press-releases/2026/statement-on-supplemental-poverty-measure.html">Census Bureau’s 2026 methodology update</a>.</p>
+              </section>
+            </div>
+            <h3 class="climax-section-heading">Health</h3>
+            <p class="climax-lede">Some outcomes improved over the long run, while preventable mortality spiked during the pandemic. These two indicators show both that mixed picture and why the measures need careful definitions.</p>
+            <div class="climax-facts climax-facts-health">
+              <div><strong>193 / 100k</strong><span>Preventable mortality in 2023, after a 2021 peak of 266; the 2010 rate was 181.</span></div>
+              <div><strong>9.9%</strong><span>Of people under 65 were uninsured in 2025, down from 16.3% in 1995; 27.2 million people were uninsured in 2025.</span></div>
+            </div>
+            <div class="climax-grid">
+              <section class="climax-chart-panel">
+                <h3>Preventable mortality surged in 2020–2021</h3>
+                <p class="note">Deaths per 100,000 people, age-standardized; OECD preventable causes focus on deaths before age 75 that public health measures can avert.</p>
+                <div id="climax-preventableLegend" class="climax-legend" aria-label="Preventable mortality chart legend"></div>
+                <svg id="climax-preventable" role="img" aria-label="U.S. age-standardized preventable mortality rate per 100,000 from 2010 through 2023"></svg>
+                <p class="climax-source">Source: OECD, <a href="https://data-explorer.oecd.org/vis?df%5Bag%5D=OECD.ELS.HD&amp;df%5Bds%5D=dsDisseminateFinalDMZ&amp;df%5Bid%5D=DSD_HEALTH_STAT%40DF_AM&amp;df%5Bvs%5D=1.1&amp;dq=USA.A.PREVM.DT_10P5HB._T._T._Z._Z.STANDARD._Z._Z._Z._Z&amp;pd=2010%2C&amp;to%5BTIME_PERIOD%5D=false&amp;vw=tb">Avoidable mortality dataset, U.S. preventable mortality</a>. Annual standardized series; <a href="https://www.oecd.org/en/publications/health-at-a-glance-2025_8f9e3f98-en/full-report/avoidable-mortality-preventable-and-treatable_e2e21c0b.html">OECD definition</a> covers deaths before age 75, standardizes to the 2015 OECD population, and includes COVID-19 among preventable causes in the current classification.</p>
+              </section>
+              <section class="climax-chart-panel">
+                <h3>Under-65 uninsured rates are below 1995 levels</h3>
+                <p class="note">Share of people younger than 65 without health insurance at interview; hover for the estimated number uninsured. Dashed line marks an NHIS questionnaire redesign.</p>
+                <div id="climax-uninsuredLegend" class="climax-legend" aria-label="Uninsured population chart legend"></div>
+                <svg id="climax-uninsured" role="img" aria-label="Annual U.S. uninsured rate for people younger than 65, 1995 through 2025"></svg>
+                <p class="climax-source">Source: CDC/NCHS, <a href="https://www.cdc.gov/nchs/media/pdfs/2026/11/Trend-HealthInsurance1968-2025.pdf">Long-term trends in health insurance, 1968–2025</a>, Tables 1–2. The displayed population is limited to people under 65. NHIS questionnaire changes can contribute to trend breaks; the current design began in 2019.</p>
+              </section>
+            </div>
+            <h3 class="climax-section-heading">Financial pressure</h3>
+            <p class="climax-lede">Aggregate resources have grown faster than median real pay in these series. Required household debt payments are below their mid-2000s peak, though they have risen from the pandemic-era low.</p>
+            <div class="climax-facts climax-facts-financial">
+              <div><strong>+71%</strong><span>Real disposable personal income per capita, 1995–2024.</span></div>
+              <div><strong>+18%</strong><span>Median real usual weekly earnings for full-time wage and salary workers, 1995–2024.</span></div>
+              <div><strong>11.1%</strong><span>Household debt payments as a share of disposable income in 2026 Q2, below the 15.8% peak in 2007 Q4.</span></div>
+            </div>
+            <div class="climax-grid">
+              <section class="climax-chart-panel">
+                <h3>Per-person income rose more than median real pay</h3>
+                <p class="note">Annual means, indexed to 1995 = 100. Per-capita disposable income is an aggregate divided by population; real weekly earnings are a median for full-time wage and salary workers.</p>
+                <div id="climax-financialLegend" class="climax-legend" aria-label="Income and wage chart legend"></div>
+                <svg id="climax-financial" role="img" aria-label="Real disposable income per capita and median real weekly earnings indexed to 1995 from 1995 through 2024"></svg>
+                <p class="climax-source">Sources: BEA <a href="https://fred.stlouisfed.org/series/A229RX0">Real Disposable Personal Income: Per Capita (A229RX0)</a>, monthly chained 2017 dollars; and BLS <a href="https://fred.stlouisfed.org/series/LES1252881600Q">Median usual weekly real earnings (LES1252881600Q)</a>, quarterly CPI-adjusted dollars. The chart uses annual means and rebases each series to 1995 = 100. DPI per capita is not a median household measure; real weekly earnings exclude self-employed workers and cover full-time wage and salary workers age 16+.</p>
+              </section>
+              <section class="climax-chart-panel">
+                <h3>Debt service is rising from its pandemic low</h3>
+                <p class="note">Required household debt payments as a share of disposable personal income, quarterly and seasonally adjusted.</p>
+                <div id="climax-debtLegend" class="climax-legend" aria-label="Household debt service chart legend"></div>
+                <svg id="climax-debt" role="img" aria-label="Quarterly U.S. household debt service ratio from 2005 through 2026"></svg>
+                <p class="climax-source">Source: Federal Reserve Board <a href="https://fred.stlouisfed.org/series/TDSP">Household Debt Service Payments as a Percent of Disposable Personal Income</a>. The published series begins in 2005. The dashed line marks the <a href="https://www.federalreserve.gov/econres/notes/feds-notes/introducing-a-credit-bureau-based-measure-of-u-s-household-debt-service-20240904.html">new credit-bureau-based method introduced in 2024 Q2</a>; the method change limits direct before-and-after comparisons.</p>
+              </section>
+            </div>
+            <h3 class="climax-section-heading">Education prices</h3>
+            <p class="climax-lede">College tuition prices have risen substantially faster than overall consumer prices since 1995, even though the CPI is a price index rather than an estimate of each student’s net bill.</p>
+            <div class="climax-facts climax-facts-education">
+              <div><strong>+71%</strong><span>Tuition CPI growth relative to all-items CPI growth between 1995 and 2025.</span></div>
+            </div>
+            <div class="climax-grid climax-grid-single">
+              <section class="climax-chart-panel">
+                <h3>College tuition prices outpaced general inflation</h3>
+                <p class="note">Annual mean CPI-U indexes, each rebased to 1995 = 100. The 2025 means use 11 months because October 2025 data were not collected.</p>
+                <div id="climax-educationLegend" class="climax-legend" aria-label="Education price chart legend"></div>
+                <svg id="climax-education" role="img" aria-label="College tuition and fees CPI compared with all-items CPI, 1995 to 2025, both rebased to 1995 equals 100"></svg>
+                <p class="climax-source">Sources: BLS <a href="https://data.bls.gov/timeseries/CUUR0000SEEB01">college tuition and fees CPI-U series CUUR0000SEEB01</a>, <a href="https://data.bls.gov/timeseries/CUUR0000SA0">all-items CPI-U series CUUR0000SA0</a>, and <a href="https://www.bls.gov/cpi/factsheets/college-tuition.htm">college tuition CPI methodology</a>. BLS includes eligible tuition and fixed fees for degree programs and adjusts selected observations for scholarships or grants; room, board, and textbooks are elsewhere in CPI. It is not sticker tuition or a student net-price estimate. See BLS’s <a href="https://www.bls.gov/cpi/additional-resources/2025-federal-government-shutdown-impact-cpi.htm">October 2025 CPI data collection notice</a>.</p>
+              </section>
+            </div>
           </div>
         </section>
 
@@ -174,11 +255,12 @@
 
     <div id="tip" role="tooltip"></div>
     <script src="js/theme.js"></script>
-    <script src="js/main.js"></script>
+    <script src="js/main.js?v=event-strips"></script>
+    <script src="js/event-strips.js?v=event-strips"></script>
     <script src="js/stock.js"></script>
     <script src="js/wages.js"></script>
     <script src="js/wages2.js"></script>
     <script src="js/wealth.js"></script>
-    <script src="js/climax.js"></script>
+    <script src="js/climax.js?v=event-strips"></script>
   </body>
 </html>

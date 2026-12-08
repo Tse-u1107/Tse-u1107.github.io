@@ -85,6 +85,7 @@
       .flatMap((row) => Object.values(row.values))
       .filter(Number.isFinite);
     const x = d3.scaleLinear(d3.extent(years), [margin.l, W - margin.r]);
+    addEventStrips(svg, x, margin.t, H - margin.b);
     const y = d3
       .scaleLinear(d3.extent(allValues), [H - margin.b, margin.t])
       .nice();

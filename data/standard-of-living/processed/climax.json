@@ -363,9 +363,1452 @@
       "total": 22.8
     }
   ],
+  "foodSecurity": [
+    {
+      "year": 1995,
+      "legacyAdjustedFoodInsecurityPct": 10.3,
+      "foodInsecurityPct": null,
+      "veryLowFoodSecurityPct": null,
+      "seriesType": "legacy_adjusted"
+    },
+    {
+      "year": 1996,
+      "legacyAdjustedFoodInsecurityPct": 10.4,
+      "foodInsecurityPct": null,
+      "veryLowFoodSecurityPct": null,
+      "seriesType": "legacy_adjusted"
+    },
+    {
+      "year": 1997,
+      "legacyAdjustedFoodInsecurityPct": 8.7,
+      "foodInsecurityPct": null,
+      "veryLowFoodSecurityPct": null,
+      "seriesType": "legacy_adjusted"
+    },
+    {
+      "year": 1998,
+      "legacyAdjustedFoodInsecurityPct": 10.0,
+      "foodInsecurityPct": null,
+      "veryLowFoodSecurityPct": null,
+      "seriesType": "legacy_adjusted"
+    },
+    {
+      "year": 1999,
+      "legacyAdjustedFoodInsecurityPct": 8.7,
+      "foodInsecurityPct": null,
+      "veryLowFoodSecurityPct": null,
+      "seriesType": "legacy_adjusted"
+    },
+    {
+      "year": 2000,
+      "legacyAdjustedFoodInsecurityPct": 9.1,
+      "foodInsecurityPct": null,
+      "veryLowFoodSecurityPct": null,
+      "seriesType": "legacy_adjusted"
+    },
+    {
+      "year": 2001,
+      "legacyAdjustedFoodInsecurityPct": null,
+      "foodInsecurityPct": 10.7,
+      "veryLowFoodSecurityPct": 3.3,
+      "seriesType": "current_annual"
+    },
+    {
+      "year": 2002,
+      "legacyAdjustedFoodInsecurityPct": null,
+      "foodInsecurityPct": 11.1,
+      "veryLowFoodSecurityPct": 3.5,
+      "seriesType": "current_annual"
+    },
+    {
+      "year": 2003,
+      "legacyAdjustedFoodInsecurityPct": null,
+      "foodInsecurityPct": 11.2,
+      "veryLowFoodSecurityPct": 3.5,
+      "seriesType": "current_annual"
+    },
+    {
+      "year": 2004,
+      "legacyAdjustedFoodInsecurityPct": null,
+      "foodInsecurityPct": 11.9,
+      "veryLowFoodSecurityPct": 3.9,
+      "seriesType": "current_annual"
+    },
+    {
+      "year": 2005,
+      "legacyAdjustedFoodInsecurityPct": null,
+      "foodInsecurityPct": 11.0,
+      "veryLowFoodSecurityPct": 3.9,
+      "seriesType": "current_annual"
+    },
+    {
+      "year": 2006,
+      "legacyAdjustedFoodInsecurityPct": null,
+      "foodInsecurityPct": 10.9,
+      "veryLowFoodSecurityPct": 4.0,
+      "seriesType": "current_annual"
+    },
+    {
+      "year": 2007,
+      "legacyAdjustedFoodInsecurityPct": null,
+      "foodInsecurityPct": 11.1,
+      "veryLowFoodSecurityPct": 4.1,
+      "seriesType": "current_annual"
+    },
+    {
+      "year": 2008,
+      "legacyAdjustedFoodInsecurityPct": null,
+      "foodInsecurityPct": 14.6,
+      "veryLowFoodSecurityPct": 5.7,
+      "seriesType": "current_annual"
+    },
+    {
+      "year": 2009,
+      "legacyAdjustedFoodInsecurityPct": null,
+      "foodInsecurityPct": 14.7,
+      "veryLowFoodSecurityPct": 5.7,
+      "seriesType": "current_annual"
+    },
+    {
+      "year": 2010,
+      "legacyAdjustedFoodInsecurityPct": null,
+      "foodInsecurityPct": 14.5,
+      "veryLowFoodSecurityPct": 5.4,
+      "seriesType": "current_annual"
+    },
+    {
+      "year": 2011,
+      "legacyAdjustedFoodInsecurityPct": null,
+      "foodInsecurityPct": 14.9,
+      "veryLowFoodSecurityPct": 5.7,
+      "seriesType": "current_annual"
+    },
+    {
+      "year": 2012,
+      "legacyAdjustedFoodInsecurityPct": null,
+      "foodInsecurityPct": 14.5,
+      "veryLowFoodSecurityPct": 5.7,
+      "seriesType": "current_annual"
+    },
+    {
+      "year": 2013,
+      "legacyAdjustedFoodInsecurityPct": null,
+      "foodInsecurityPct": 14.3,
+      "veryLowFoodSecurityPct": 5.6,
+      "seriesType": "current_annual"
+    },
+    {
+      "year": 2014,
+      "legacyAdjustedFoodInsecurityPct": null,
+      "foodInsecurityPct": 14.0,
+      "veryLowFoodSecurityPct": 5.6,
+      "seriesType": "current_annual"
+    },
+    {
+      "year": 2015,
+      "legacyAdjustedFoodInsecurityPct": null,
+      "foodInsecurityPct": 12.7,
+      "veryLowFoodSecurityPct": 5.0,
+      "seriesType": "current_annual"
+    },
+    {
+      "year": 2016,
+      "legacyAdjustedFoodInsecurityPct": null,
+      "foodInsecurityPct": 12.3,
+      "veryLowFoodSecurityPct": 4.9,
+      "seriesType": "current_annual"
+    },
+    {
+      "year": 2017,
+      "legacyAdjustedFoodInsecurityPct": null,
+      "foodInsecurityPct": 11.8,
+      "veryLowFoodSecurityPct": 4.5,
+      "seriesType": "current_annual"
+    },
+    {
+      "year": 2018,
+      "legacyAdjustedFoodInsecurityPct": null,
+      "foodInsecurityPct": 11.1,
+      "veryLowFoodSecurityPct": 4.3,
+      "seriesType": "current_annual"
+    },
+    {
+      "year": 2019,
+      "legacyAdjustedFoodInsecurityPct": null,
+      "foodInsecurityPct": 10.5,
+      "veryLowFoodSecurityPct": 4.1,
+      "seriesType": "current_annual"
+    },
+    {
+      "year": 2020,
+      "legacyAdjustedFoodInsecurityPct": null,
+      "foodInsecurityPct": 10.5,
+      "veryLowFoodSecurityPct": 3.9,
+      "seriesType": "current_annual"
+    },
+    {
+      "year": 2021,
+      "legacyAdjustedFoodInsecurityPct": null,
+      "foodInsecurityPct": 10.2,
+      "veryLowFoodSecurityPct": 3.8,
+      "seriesType": "current_annual"
+    },
+    {
+      "year": 2022,
+      "legacyAdjustedFoodInsecurityPct": null,
+      "foodInsecurityPct": 12.8,
+      "veryLowFoodSecurityPct": 5.1,
+      "seriesType": "current_annual"
+    },
+    {
+      "year": 2023,
+      "legacyAdjustedFoodInsecurityPct": null,
+      "foodInsecurityPct": 13.5,
+      "veryLowFoodSecurityPct": 5.1,
+      "seriesType": "current_annual"
+    },
+    {
+      "year": 2024,
+      "legacyAdjustedFoodInsecurityPct": null,
+      "foodInsecurityPct": 13.7,
+      "veryLowFoodSecurityPct": 5.4,
+      "seriesType": "current_annual"
+    }
+  ],
+  "supplementalPovertyMeasure": [
+    {
+      "year": 2009,
+      "povertyRatePct": 15.1,
+      "sourceYearLabel": "20099"
+    },
+    {
+      "year": 2010,
+      "povertyRatePct": 15.9,
+      "sourceYearLabel": "2010"
+    },
+    {
+      "year": 2011,
+      "povertyRatePct": 16.1,
+      "sourceYearLabel": "2011"
+    },
+    {
+      "year": 2012,
+      "povertyRatePct": 16.0,
+      "sourceYearLabel": "2012"
+    },
+    {
+      "year": 2013,
+      "povertyRatePct": 15.9,
+      "sourceYearLabel": "20137"
+    },
+    {
+      "year": 2014,
+      "povertyRatePct": 15.6,
+      "sourceYearLabel": "2014"
+    },
+    {
+      "year": 2015,
+      "povertyRatePct": 14.5,
+      "sourceYearLabel": "2015"
+    },
+    {
+      "year": 2016,
+      "povertyRatePct": 14.0,
+      "sourceYearLabel": "2016"
+    },
+    {
+      "year": 2017,
+      "povertyRatePct": 13.0,
+      "sourceYearLabel": "20176"
+    },
+    {
+      "year": 2018,
+      "povertyRatePct": 12.8,
+      "sourceYearLabel": "2018"
+    },
+    {
+      "year": 2019,
+      "povertyRatePct": 11.7,
+      "sourceYearLabel": "20195"
+    },
+    {
+      "year": 2020,
+      "povertyRatePct": 9.1,
+      "sourceYearLabel": "20204"
+    },
+    {
+      "year": 2021,
+      "povertyRatePct": 7.7,
+      "sourceYearLabel": "2021"
+    },
+    {
+      "year": 2022,
+      "povertyRatePct": 12.1,
+      "sourceYearLabel": "2022"
+    },
+    {
+      "year": 2023,
+      "povertyRatePct": 12.7,
+      "sourceYearLabel": "2023"
+    },
+    {
+      "year": 2024,
+      "povertyRatePct": 13.0,
+      "sourceYearLabel": "20243"
+    },
+    {
+      "year": 2025,
+      "povertyRatePct": 13.1,
+      "sourceYearLabel": "2025"
+    }
+  ],
+  "preventableMortality": [
+    {
+      "year": 2010,
+      "ratePer100000": 181.0
+    },
+    {
+      "year": 2011,
+      "ratePer100000": 181.0
+    },
+    {
+      "year": 2012,
+      "ratePer100000": 179.0
+    },
+    {
+      "year": 2013,
+      "ratePer100000": 178.0
+    },
+    {
+      "year": 2014,
+      "ratePer100000": 178.0
+    },
+    {
+      "year": 2015,
+      "ratePer100000": 180.0
+    },
+    {
+      "year": 2016,
+      "ratePer100000": 182.0
+    },
+    {
+      "year": 2017,
+      "ratePer100000": 183.0
+    },
+    {
+      "year": 2018,
+      "ratePer100000": 179.0
+    },
+    {
+      "year": 2019,
+      "ratePer100000": 177.0
+    },
+    {
+      "year": 2020,
+      "ratePer100000": 232.0
+    },
+    {
+      "year": 2021,
+      "ratePer100000": 266.0
+    },
+    {
+      "year": 2022,
+      "ratePer100000": 217.0
+    },
+    {
+      "year": 2023,
+      "ratePer100000": 193.0
+    }
+  ],
+  "uninsured": [
+    {
+      "year": 1995,
+      "ratePct": 16.3,
+      "populationMillions": 40.6
+    },
+    {
+      "year": 1996,
+      "ratePct": 16.7,
+      "populationMillions": 37.7
+    },
+    {
+      "year": 1997,
+      "ratePct": 17.5,
+      "populationMillions": 38.9
+    },
+    {
+      "year": 1998,
+      "ratePct": 16.6,
+      "populationMillions": 41.0
+    },
+    {
+      "year": 1999,
+      "ratePct": 16.1,
+      "populationMillions": 39.2
+    },
+    {
+      "year": 2000,
+      "ratePct": 16.8,
+      "populationMillions": 38.5
+    },
+    {
+      "year": 2001,
+      "ratePct": 16.1,
+      "populationMillions": 40.5
+    },
+    {
+      "year": 2002,
+      "ratePct": 16.5,
+      "populationMillions": 39.2
+    },
+    {
+      "year": 2003,
+      "ratePct": 16.5,
+      "populationMillions": 41.6
+    },
+    {
+      "year": 2004,
+      "ratePct": 16.4,
+      "populationMillions": 41.6
+    },
+    {
+      "year": 2005,
+      "ratePct": 16.4,
+      "populationMillions": 42.1
+    },
+    {
+      "year": 2006,
+      "ratePct": 17.0,
+      "populationMillions": 43.9
+    },
+    {
+      "year": 2007,
+      "ratePct": 16.6,
+      "populationMillions": 43.3
+    },
+    {
+      "year": 2008,
+      "ratePct": 16.8,
+      "populationMillions": 44.1
+    },
+    {
+      "year": 2009,
+      "ratePct": 17.5,
+      "populationMillions": 46.2
+    },
+    {
+      "year": 2010,
+      "ratePct": 18.2,
+      "populationMillions": 48.3
+    },
+    {
+      "year": 2011,
+      "ratePct": 17.2,
+      "populationMillions": 45.8
+    },
+    {
+      "year": 2012,
+      "ratePct": 16.9,
+      "populationMillions": 45.2
+    },
+    {
+      "year": 2013,
+      "ratePct": 16.7,
+      "populationMillions": 44.6
+    },
+    {
+      "year": 2014,
+      "ratePct": 13.3,
+      "populationMillions": 35.7
+    },
+    {
+      "year": 2015,
+      "ratePct": 10.6,
+      "populationMillions": 28.7
+    },
+    {
+      "year": 2016,
+      "ratePct": 10.3,
+      "populationMillions": 27.9
+    },
+    {
+      "year": 2017,
+      "ratePct": 10.7,
+      "populationMillions": 28.9
+    },
+    {
+      "year": 2018,
+      "ratePct": 11.0,
+      "populationMillions": 30.0
+    },
+    {
+      "year": 2019,
+      "ratePct": 12.0,
+      "populationMillions": 32.5
+    },
+    {
+      "year": 2020,
+      "ratePct": 11.5,
+      "populationMillions": 31.2
+    },
+    {
+      "year": 2021,
+      "ratePct": 10.3,
+      "populationMillions": 27.8
+    },
+    {
+      "year": 2022,
+      "ratePct": 10.2,
+      "populationMillions": 27.7
+    },
+    {
+      "year": 2023,
+      "ratePct": 8.9,
+      "populationMillions": 24.3
+    },
+    {
+      "year": 2024,
+      "ratePct": 9.9,
+      "populationMillions": 26.9
+    },
+    {
+      "year": 2025,
+      "ratePct": 9.9,
+      "populationMillions": 27.2
+    }
+  ],
+  "financialPressure": [
+    {
+      "year": 1995,
+      "realDpiPerCapita": 30643.58,
+      "realDpiIndex": 100.0,
+      "medianRealWeeklyEarnings": 314.25,
+      "realWeeklyWageIndex": 100.0
+    },
+    {
+      "year": 1996,
+      "realDpiPerCapita": 31229.75,
+      "realDpiIndex": 101.91,
+      "medianRealWeeklyEarnings": 312.75,
+      "realWeeklyWageIndex": 99.52
+    },
+    {
+      "year": 1997,
+      "realDpiPerCapita": 31959.0,
+      "realDpiIndex": 104.29,
+      "medianRealWeeklyEarnings": 313.75,
+      "realWeeklyWageIndex": 99.84
+    },
+    {
+      "year": 1998,
+      "realDpiPerCapita": 33451.75,
+      "realDpiIndex": 109.16,
+      "medianRealWeeklyEarnings": 321.75,
+      "realWeeklyWageIndex": 102.39
+    },
+    {
+      "year": 1999,
+      "realDpiPerCapita": 34143.42,
+      "realDpiIndex": 111.42,
+      "medianRealWeeklyEarnings": 329.5,
+      "realWeeklyWageIndex": 104.85
+    },
+    {
+      "year": 2000,
+      "realDpiPerCapita": 35422.83,
+      "realDpiIndex": 115.6,
+      "medianRealWeeklyEarnings": 334.25,
+      "realWeeklyWageIndex": 106.36
+    },
+    {
+      "year": 2001,
+      "realDpiPerCapita": 36102.33,
+      "realDpiIndex": 117.81,
+      "medianRealWeeklyEarnings": 336.75,
+      "realWeeklyWageIndex": 107.16
+    },
+    {
+      "year": 2002,
+      "realDpiPerCapita": 36861.42,
+      "realDpiIndex": 120.29,
+      "medianRealWeeklyEarnings": 338.25,
+      "realWeeklyWageIndex": 107.64
+    },
+    {
+      "year": 2003,
+      "realDpiPerCapita": 37450.58,
+      "realDpiIndex": 122.21,
+      "medianRealWeeklyEarnings": 336.75,
+      "realWeeklyWageIndex": 107.16
+    },
+    {
+      "year": 2004,
+      "realDpiPerCapita": 38303.25,
+      "realDpiIndex": 125.0,
+      "medianRealWeeklyEarnings": 337.5,
+      "realWeeklyWageIndex": 107.4
+    },
+    {
+      "year": 2005,
+      "realDpiPerCapita": 38395.17,
+      "realDpiIndex": 125.3,
+      "medianRealWeeklyEarnings": 333.25,
+      "realWeeklyWageIndex": 106.05
+    },
+    {
+      "year": 2006,
+      "realDpiPerCapita": 39414.17,
+      "realDpiIndex": 128.62,
+      "medianRealWeeklyEarnings": 333.0,
+      "realWeeklyWageIndex": 105.97
+    },
+    {
+      "year": 2007,
+      "realDpiPerCapita": 39955.17,
+      "realDpiIndex": 130.39,
+      "medianRealWeeklyEarnings": 334.75,
+      "realWeeklyWageIndex": 106.52
+    },
+    {
+      "year": 2008,
+      "realDpiPerCapita": 40205.58,
+      "realDpiIndex": 131.2,
+      "medianRealWeeklyEarnings": 335.25,
+      "realWeeklyWageIndex": 106.68
+    },
+    {
+      "year": 2009,
+      "realDpiPerCapita": 39948.0,
+      "realDpiIndex": 130.36,
+      "medianRealWeeklyEarnings": 344.75,
+      "realWeeklyWageIndex": 109.71
+    },
+    {
+      "year": 2010,
+      "realDpiPerCapita": 40359.92,
+      "realDpiIndex": 131.71,
+      "medianRealWeeklyEarnings": 342.25,
+      "realWeeklyWageIndex": 108.91
+    },
+    {
+      "year": 2011,
+      "realDpiPerCapita": 40907.67,
+      "realDpiIndex": 133.5,
+      "medianRealWeeklyEarnings": 336.25,
+      "realWeeklyWageIndex": 107.0
+    },
+    {
+      "year": 2012,
+      "realDpiPerCapita": 41703.58,
+      "realDpiIndex": 136.09,
+      "medianRealWeeklyEarnings": 334.5,
+      "realWeeklyWageIndex": 106.44
+    },
+    {
+      "year": 2013,
+      "realDpiPerCapita": 40798.25,
+      "realDpiIndex": 133.14,
+      "medianRealWeeklyEarnings": 333.5,
+      "realWeeklyWageIndex": 106.13
+    },
+    {
+      "year": 2014,
+      "realDpiPerCapita": 41875.17,
+      "realDpiIndex": 136.65,
+      "medianRealWeeklyEarnings": 334.25,
+      "realWeeklyWageIndex": 106.36
+    },
+    {
+      "year": 2015,
+      "realDpiPerCapita": 43178.92,
+      "realDpiIndex": 140.91,
+      "medianRealWeeklyEarnings": 341.25,
+      "realWeeklyWageIndex": 108.59
+    },
+    {
+      "year": 2016,
+      "realDpiPerCapita": 43659.33,
+      "realDpiIndex": 142.47,
+      "medianRealWeeklyEarnings": 346.75,
+      "realWeeklyWageIndex": 110.34
+    },
+    {
+      "year": 2017,
+      "realDpiPerCapita": 44709.58,
+      "realDpiIndex": 145.9,
+      "medianRealWeeklyEarnings": 350.75,
+      "realWeeklyWageIndex": 111.61
+    },
+    {
+      "year": 2018,
+      "realDpiPerCapita": 46057.08,
+      "realDpiIndex": 150.3,
+      "medianRealWeeklyEarnings": 352.75,
+      "realWeeklyWageIndex": 112.25
+    },
+    {
+      "year": 2019,
+      "realDpiPerCapita": 47250.5,
+      "realDpiIndex": 154.19,
+      "medianRealWeeklyEarnings": 358.75,
+      "realWeeklyWageIndex": 114.16
+    },
+    {
+      "year": 2020,
+      "realDpiPerCapita": 50062.33,
+      "realDpiIndex": 163.37,
+      "medianRealWeeklyEarnings": 380.0,
+      "realWeeklyWageIndex": 120.92
+    },
+    {
+      "year": 2021,
+      "realDpiPerCapita": 51985.5,
+      "realDpiIndex": 169.65,
+      "medianRealWeeklyEarnings": 368.0,
+      "realWeeklyWageIndex": 117.1
+    },
+    {
+      "year": 2022,
+      "realDpiPerCapita": 48751.58,
+      "realDpiIndex": 159.09,
+      "medianRealWeeklyEarnings": 361.5,
+      "realWeeklyWageIndex": 115.04
+    },
+    {
+      "year": 2023,
+      "realDpiPerCapita": 51223.08,
+      "realDpiIndex": 167.16,
+      "medianRealWeeklyEarnings": 366.0,
+      "realWeeklyWageIndex": 116.47
+    },
+    {
+      "year": 2024,
+      "realDpiPerCapita": 52419.83,
+      "realDpiIndex": 171.06,
+      "medianRealWeeklyEarnings": 369.5,
+      "realWeeklyWageIndex": 117.58
+    }
+  ],
+  "householdDebtService": [
+    {
+      "date": "2005-01-01",
+      "year": 2005,
+      "quarter": 1,
+      "ratePct": 14.8
+    },
+    {
+      "date": "2005-04-01",
+      "year": 2005,
+      "quarter": 2,
+      "ratePct": 14.829
+    },
+    {
+      "date": "2005-07-01",
+      "year": 2005,
+      "quarter": 3,
+      "ratePct": 15.14
+    },
+    {
+      "date": "2005-10-01",
+      "year": 2005,
+      "quarter": 4,
+      "ratePct": 15.029
+    },
+    {
+      "date": "2006-01-01",
+      "year": 2006,
+      "quarter": 1,
+      "ratePct": 14.989
+    },
+    {
+      "date": "2006-04-01",
+      "year": 2006,
+      "quarter": 2,
+      "ratePct": 15.044
+    },
+    {
+      "date": "2006-07-01",
+      "year": 2006,
+      "quarter": 3,
+      "ratePct": 15.367
+    },
+    {
+      "date": "2006-10-01",
+      "year": 2006,
+      "quarter": 4,
+      "ratePct": 15.51
+    },
+    {
+      "date": "2007-01-01",
+      "year": 2007,
+      "quarter": 1,
+      "ratePct": 15.527
+    },
+    {
+      "date": "2007-04-01",
+      "year": 2007,
+      "quarter": 2,
+      "ratePct": 15.633
+    },
+    {
+      "date": "2007-07-01",
+      "year": 2007,
+      "quarter": 3,
+      "ratePct": 15.712
+    },
+    {
+      "date": "2007-10-01",
+      "year": 2007,
+      "quarter": 4,
+      "ratePct": 15.846
+    },
+    {
+      "date": "2008-01-01",
+      "year": 2008,
+      "quarter": 1,
+      "ratePct": 15.776
+    },
+    {
+      "date": "2008-04-01",
+      "year": 2008,
+      "quarter": 2,
+      "ratePct": 15.327
+    },
+    {
+      "date": "2008-07-01",
+      "year": 2008,
+      "quarter": 3,
+      "ratePct": 15.547
+    },
+    {
+      "date": "2008-10-01",
+      "year": 2008,
+      "quarter": 4,
+      "ratePct": 15.721
+    },
+    {
+      "date": "2009-01-01",
+      "year": 2009,
+      "quarter": 1,
+      "ratePct": 15.598
+    },
+    {
+      "date": "2009-04-01",
+      "year": 2009,
+      "quarter": 2,
+      "ratePct": 15.252
+    },
+    {
+      "date": "2009-07-01",
+      "year": 2009,
+      "quarter": 3,
+      "ratePct": 15.086
+    },
+    {
+      "date": "2009-10-01",
+      "year": 2009,
+      "quarter": 4,
+      "ratePct": 14.896
+    },
+    {
+      "date": "2010-01-01",
+      "year": 2010,
+      "quarter": 1,
+      "ratePct": 14.515
+    },
+    {
+      "date": "2010-04-01",
+      "year": 2010,
+      "quarter": 2,
+      "ratePct": 14.07
+    },
+    {
+      "date": "2010-07-01",
+      "year": 2010,
+      "quarter": 3,
+      "ratePct": 13.918
+    },
+    {
+      "date": "2010-10-01",
+      "year": 2010,
+      "quarter": 4,
+      "ratePct": 13.581
+    },
+    {
+      "date": "2011-01-01",
+      "year": 2011,
+      "quarter": 1,
+      "ratePct": 13.308
+    },
+    {
+      "date": "2011-04-01",
+      "year": 2011,
+      "quarter": 2,
+      "ratePct": 13.058
+    },
+    {
+      "date": "2011-07-01",
+      "year": 2011,
+      "quarter": 3,
+      "ratePct": 12.945
+    },
+    {
+      "date": "2011-10-01",
+      "year": 2011,
+      "quarter": 4,
+      "ratePct": 12.75
+    },
+    {
+      "date": "2012-01-01",
+      "year": 2012,
+      "quarter": 1,
+      "ratePct": 12.237
+    },
+    {
+      "date": "2012-04-01",
+      "year": 2012,
+      "quarter": 2,
+      "ratePct": 12.034
+    },
+    {
+      "date": "2012-07-01",
+      "year": 2012,
+      "quarter": 3,
+      "ratePct": 12.083
+    },
+    {
+      "date": "2012-10-01",
+      "year": 2012,
+      "quarter": 4,
+      "ratePct": 11.754
+    },
+    {
+      "date": "2013-01-01",
+      "year": 2013,
+      "quarter": 1,
+      "ratePct": 12.007
+    },
+    {
+      "date": "2013-04-01",
+      "year": 2013,
+      "quarter": 2,
+      "ratePct": 11.794
+    },
+    {
+      "date": "2013-07-01",
+      "year": 2013,
+      "quarter": 3,
+      "ratePct": 11.838
+    },
+    {
+      "date": "2013-10-01",
+      "year": 2013,
+      "quarter": 4,
+      "ratePct": 11.985
+    },
+    {
+      "date": "2014-01-01",
+      "year": 2014,
+      "quarter": 1,
+      "ratePct": 11.884
+    },
+    {
+      "date": "2014-04-01",
+      "year": 2014,
+      "quarter": 2,
+      "ratePct": 11.621
+    },
+    {
+      "date": "2014-07-01",
+      "year": 2014,
+      "quarter": 3,
+      "ratePct": 11.647
+    },
+    {
+      "date": "2014-10-01",
+      "year": 2014,
+      "quarter": 4,
+      "ratePct": 11.632
+    },
+    {
+      "date": "2015-01-01",
+      "year": 2015,
+      "quarter": 1,
+      "ratePct": 11.557
+    },
+    {
+      "date": "2015-04-01",
+      "year": 2015,
+      "quarter": 2,
+      "ratePct": 11.485
+    },
+    {
+      "date": "2015-07-01",
+      "year": 2015,
+      "quarter": 3,
+      "ratePct": 11.606
+    },
+    {
+      "date": "2015-10-01",
+      "year": 2015,
+      "quarter": 4,
+      "ratePct": 11.739
+    },
+    {
+      "date": "2016-01-01",
+      "year": 2016,
+      "quarter": 1,
+      "ratePct": 11.763
+    },
+    {
+      "date": "2016-04-01",
+      "year": 2016,
+      "quarter": 2,
+      "ratePct": 11.766
+    },
+    {
+      "date": "2016-07-01",
+      "year": 2016,
+      "quarter": 3,
+      "ratePct": 11.77
+    },
+    {
+      "date": "2016-10-01",
+      "year": 2016,
+      "quarter": 4,
+      "ratePct": 11.866
+    },
+    {
+      "date": "2017-01-01",
+      "year": 2017,
+      "quarter": 1,
+      "ratePct": 11.724
+    },
+    {
+      "date": "2017-04-01",
+      "year": 2017,
+      "quarter": 2,
+      "ratePct": 11.757
+    },
+    {
+      "date": "2017-07-01",
+      "year": 2017,
+      "quarter": 3,
+      "ratePct": 11.818
+    },
+    {
+      "date": "2017-10-01",
+      "year": 2017,
+      "quarter": 4,
+      "ratePct": 11.817
+    },
+    {
+      "date": "2018-01-01",
+      "year": 2018,
+      "quarter": 1,
+      "ratePct": 11.645
+    },
+    {
+      "date": "2018-04-01",
+      "year": 2018,
+      "quarter": 2,
+      "ratePct": 11.598
+    },
+    {
+      "date": "2018-07-01",
+      "year": 2018,
+      "quarter": 3,
+      "ratePct": 11.62
+    },
+    {
+      "date": "2018-10-01",
+      "year": 2018,
+      "quarter": 4,
+      "ratePct": 11.666
+    },
+    {
+      "date": "2019-01-01",
+      "year": 2019,
+      "quarter": 1,
+      "ratePct": 11.5
+    },
+    {
+      "date": "2019-04-01",
+      "year": 2019,
+      "quarter": 2,
+      "ratePct": 11.627
+    },
+    {
+      "date": "2019-07-01",
+      "year": 2019,
+      "quarter": 3,
+      "ratePct": 11.647
+    },
+    {
+      "date": "2019-10-01",
+      "year": 2019,
+      "quarter": 4,
+      "ratePct": 11.728
+    },
+    {
+      "date": "2020-01-01",
+      "year": 2020,
+      "quarter": 1,
+      "ratePct": 11.591
+    },
+    {
+      "date": "2020-04-01",
+      "year": 2020,
+      "quarter": 2,
+      "ratePct": 9.74
+    },
+    {
+      "date": "2020-07-01",
+      "year": 2020,
+      "quarter": 3,
+      "ratePct": 10.059
+    },
+    {
+      "date": "2020-10-01",
+      "year": 2020,
+      "quarter": 4,
+      "ratePct": 10.389
+    },
+    {
+      "date": "2021-01-01",
+      "year": 2021,
+      "quarter": 1,
+      "ratePct": 9.051
+    },
+    {
+      "date": "2021-04-01",
+      "year": 2021,
+      "quarter": 2,
+      "ratePct": 9.841
+    },
+    {
+      "date": "2021-07-01",
+      "year": 2021,
+      "quarter": 3,
+      "ratePct": 10.01
+    },
+    {
+      "date": "2021-10-01",
+      "year": 2021,
+      "quarter": 4,
+      "ratePct": 10.229
+    },
+    {
+      "date": "2022-01-01",
+      "year": 2022,
+      "quarter": 1,
+      "ratePct": 10.472
+    },
+    {
+      "date": "2022-04-01",
+      "year": 2022,
+      "quarter": 2,
+      "ratePct": 10.685
+    },
+    {
+      "date": "2022-07-01",
+      "year": 2022,
+      "quarter": 3,
+      "ratePct": 10.568
+    },
+    {
+      "date": "2022-10-01",
+      "year": 2022,
+      "quarter": 4,
+      "ratePct": 10.737
+    },
+    {
+      "date": "2023-01-01",
+      "year": 2023,
+      "quarter": 1,
+      "ratePct": 10.564
+    },
+    {
+      "date": "2023-04-01",
+      "year": 2023,
+      "quarter": 2,
+      "ratePct": 10.577
+    },
+    {
+      "date": "2023-07-01",
+      "year": 2023,
+      "quarter": 3,
+      "ratePct": 10.748
+    },
+    {
+      "date": "2023-10-01",
+      "year": 2023,
+      "quarter": 4,
+      "ratePct": 11.096
+    },
+    {
+      "date": "2024-01-01",
+      "year": 2024,
+      "quarter": 1,
+      "ratePct": 11.059
+    },
+    {
+      "date": "2024-04-01",
+      "year": 2024,
+      "quarter": 2,
+      "ratePct": 11.019
+    },
+    {
+      "date": "2024-07-01",
+      "year": 2024,
+      "quarter": 3,
+      "ratePct": 11.139
+    },
+    {
+      "date": "2024-10-01",
+      "year": 2024,
+      "quarter": 4,
+      "ratePct": 11.122
+    },
+    {
+      "date": "2025-01-01",
+      "year": 2025,
+      "quarter": 1,
+      "ratePct": 11.105
+    },
+    {
+      "date": "2025-04-01",
+      "year": 2025,
+      "quarter": 2,
+      "ratePct": 11.124
+    },
+    {
+      "date": "2025-07-01",
+      "year": 2025,
+      "quarter": 3,
+      "ratePct": 11.229
+    },
+    {
+      "date": "2025-10-01",
+      "year": 2025,
+      "quarter": 4,
+      "ratePct": 11.323
+    },
+    {
+      "date": "2026-01-01",
+      "year": 2026,
+      "quarter": 1,
+      "ratePct": 11.159
+    },
+    {
+      "date": "2026-04-01",
+      "year": 2026,
+      "quarter": 2,
+      "ratePct": 11.111
+    }
+  ],
+  "educationPrices": [
+    {
+      "year": 1995,
+      "collegeTuitionIndex": 100.0,
+      "allItemsCpiIndex": 100.0,
+      "tuitionRelativeToCpiIndex": 100.0
+    },
+    {
+      "year": 1996,
+      "collegeTuitionIndex": 105.66,
+      "allItemsCpiIndex": 102.93,
+      "tuitionRelativeToCpiIndex": 102.65
+    },
+    {
+      "year": 1997,
+      "collegeTuitionIndex": 111.06,
+      "allItemsCpiIndex": 105.34,
+      "tuitionRelativeToCpiIndex": 105.43
+    },
+    {
+      "year": 1998,
+      "collegeTuitionIndex": 115.75,
+      "allItemsCpiIndex": 106.97,
+      "tuitionRelativeToCpiIndex": 108.21
+    },
+    {
+      "year": 1999,
+      "collegeTuitionIndex": 120.34,
+      "allItemsCpiIndex": 109.31,
+      "tuitionRelativeToCpiIndex": 110.09
+    },
+    {
+      "year": 2000,
+      "collegeTuitionIndex": 125.32,
+      "allItemsCpiIndex": 113.0,
+      "tuitionRelativeToCpiIndex": 110.9
+    },
+    {
+      "year": 2001,
+      "collegeTuitionIndex": 131.73,
+      "allItemsCpiIndex": 116.2,
+      "tuitionRelativeToCpiIndex": 113.36
+    },
+    {
+      "year": 2002,
+      "collegeTuitionIndex": 140.71,
+      "allItemsCpiIndex": 118.04,
+      "tuitionRelativeToCpiIndex": 119.21
+    },
+    {
+      "year": 2003,
+      "collegeTuitionIndex": 152.5,
+      "allItemsCpiIndex": 120.72,
+      "tuitionRelativeToCpiIndex": 126.33
+    },
+    {
+      "year": 2004,
+      "collegeTuitionIndex": 166.95,
+      "allItemsCpiIndex": 123.95,
+      "tuitionRelativeToCpiIndex": 134.69
+    },
+    {
+      "year": 2005,
+      "collegeTuitionIndex": 179.42,
+      "allItemsCpiIndex": 128.16,
+      "tuitionRelativeToCpiIndex": 140.0
+    },
+    {
+      "year": 2006,
+      "collegeTuitionIndex": 191.44,
+      "allItemsCpiIndex": 132.29,
+      "tuitionRelativeToCpiIndex": 144.71
+    },
+    {
+      "year": 2007,
+      "collegeTuitionIndex": 203.42,
+      "allItemsCpiIndex": 136.07,
+      "tuitionRelativeToCpiIndex": 149.5
+    },
+    {
+      "year": 2008,
+      "collegeTuitionIndex": 216.11,
+      "allItemsCpiIndex": 141.29,
+      "tuitionRelativeToCpiIndex": 152.95
+    },
+    {
+      "year": 2009,
+      "collegeTuitionIndex": 229.09,
+      "allItemsCpiIndex": 140.79,
+      "tuitionRelativeToCpiIndex": 162.72
+    },
+    {
+      "year": 2010,
+      "collegeTuitionIndex": 240.99,
+      "allItemsCpiIndex": 143.1,
+      "tuitionRelativeToCpiIndex": 168.41
+    },
+    {
+      "year": 2011,
+      "collegeTuitionIndex": 253.1,
+      "allItemsCpiIndex": 147.61,
+      "tuitionRelativeToCpiIndex": 171.46
+    },
+    {
+      "year": 2012,
+      "collegeTuitionIndex": 265.38,
+      "allItemsCpiIndex": 150.67,
+      "tuitionRelativeToCpiIndex": 176.13
+    },
+    {
+      "year": 2013,
+      "collegeTuitionIndex": 276.58,
+      "allItemsCpiIndex": 152.88,
+      "tuitionRelativeToCpiIndex": 180.92
+    },
+    {
+      "year": 2014,
+      "collegeTuitionIndex": 286.8,
+      "allItemsCpiIndex": 155.36,
+      "tuitionRelativeToCpiIndex": 184.61
+    },
+    {
+      "year": 2015,
+      "collegeTuitionIndex": 296.75,
+      "allItemsCpiIndex": 155.54,
+      "tuitionRelativeToCpiIndex": 190.79
+    },
+    {
+      "year": 2016,
+      "collegeTuitionIndex": 304.74,
+      "allItemsCpiIndex": 157.5,
+      "tuitionRelativeToCpiIndex": 193.48
+    },
+    {
+      "year": 2017,
+      "collegeTuitionIndex": 310.83,
+      "allItemsCpiIndex": 160.86,
+      "tuitionRelativeToCpiIndex": 193.23
+    },
+    {
+      "year": 2018,
+      "collegeTuitionIndex": 317.7,
+      "allItemsCpiIndex": 164.79,
+      "tuitionRelativeToCpiIndex": 192.8
+    },
+    {
+      "year": 2019,
+      "collegeTuitionIndex": 326.77,
+      "allItemsCpiIndex": 167.77,
+      "tuitionRelativeToCpiIndex": 194.77
+    },
+    {
+      "year": 2020,
+      "collegeTuitionIndex": 331.27,
+      "allItemsCpiIndex": 169.84,
+      "tuitionRelativeToCpiIndex": 195.05
+    },
+    {
+      "year": 2021,
+      "collegeTuitionIndex": 334.15,
+      "allItemsCpiIndex": 177.82,
+      "tuitionRelativeToCpiIndex": 187.91
+    },
+    {
+      "year": 2022,
+      "collegeTuitionIndex": 341.37,
+      "allItemsCpiIndex": 192.05,
+      "tuitionRelativeToCpiIndex": 177.75
+    },
+    {
+      "year": 2023,
+      "collegeTuitionIndex": 347.94,
+      "allItemsCpiIndex": 199.96,
+      "tuitionRelativeToCpiIndex": 174.01
+    },
+    {
+      "year": 2024,
+      "collegeTuitionIndex": 353.94,
+      "allItemsCpiIndex": 205.86,
+      "tuitionRelativeToCpiIndex": 171.94
+    },
+    {
+      "year": 2025,
+      "collegeTuitionIndex": 360.75,
+      "allItemsCpiIndex": 211.27,
+      "tuitionRelativeToCpiIndex": 170.75
+    }
+  ],
+  "educationPricesNote": "College tuition CPI annual mean; October 2025 value is unavailable, so the 2025 mean uses the 11 available months.",
+  "financialPressureNote": "Annual means rebased to 1995=100. Real DPI is aggregate disposable income divided by population, not median income. Real weekly earnings are BLS quarterly medians for full-time wage and salary workers; years require all four quarters.",
+  "householdDebtServiceNote": "Quarterly Federal Reserve debt service ratio starts in 2005; methodology changed beginning 2024 Q2. 2026 contains two quarters.",
   "sources": [
     "FHFA House Price Index monthly purchase-only national series",
     "U.S. Census Bureau real median household income via FRED series MEHOINUSA672N",
-    "Harvard Joint Center for Housing Studies, America's Rental Housing 2026, Figure 3"
+    "Harvard Joint Center for Housing Studies, America's Rental Housing 2026, Figure 3",
+    "USDA ERS household food security series and adjusted 1995\u20132000 legacy estimates",
+    "U.S. Census Bureau Supplemental Poverty Measure Table 8, 2009\u20132025",
+    "OECD Avoidable mortality dataset, U.S. preventable mortality, 2010\u20132023",
+    "CDC/NCHS NHIS health insurance trend tables, under age 65, 1995\u20132025",
+    "BEA real disposable personal income per capita via FRED, monthly",
+    "BLS median real usual weekly earnings via FRED, quarterly",
+    "Federal Reserve household debt service ratio via FRED, quarterly",
+    "BLS CPI-U college tuition and fees and all-items indexes, monthly"
   ]
 }

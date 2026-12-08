@@ -66,6 +66,7 @@
       const box = svg.node().getBoundingClientRect(), W = Math.max(520, Math.round(box.width)), H = Math.max(320, Math.round(box.height));
       svg.attr("viewBox", `0 0 ${W} ${H}`).selectAll("*").remove();
       const x = d3.scaleTime(d3.extent(dates, d => new Date(d)), [margin.l, W-margin.r]);
+      addEventStrips(svg, x, margin.t, H-margin.b, { timeScale: true });
       crosshairCharts[0] = { svg, x, top: margin.t, bottom: H-margin.b };
       const ymax = d3.max(series, s => d3.max(s.values, d => d.value)) * 1.08;
       const y = d3.scaleLinear([0, ymax], [H-margin.b, margin.t]).nice();
@@ -90,6 +91,7 @@
         const m = { l: 36, r: 8, t: 10, b: 30 };
         chart.attr("viewBox", `0 0 ${W} ${H}`).selectAll("*").remove();
         const x = d3.scaleTime(d3.extent(dates, d => new Date(d)), [m.l, W-m.r]);
+        addEventStrips(chart, x, m.t, H-m.b, { timeScale: true });
         const crosshairIndex = smallSeries.indexOf(s) + 1;
         crosshairCharts[crosshairIndex] = { svg: chart, x, top: m.t, bottom: H-m.b };
         const y = d3.scaleLinear([0, max], [H-m.b, m.t]).nice();

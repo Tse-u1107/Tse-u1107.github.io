@@ -61,6 +61,7 @@
       .y1((d) => y(d.total / 1e6));
 
     svg.append("path").datum(months).attr("d", area).attr("fill", "#5f8fb5").attr("opacity", 0.9);
+    addEventStrips(svg, x, C.t, H - C.b, { onTop: true, toScale: (year) => d3.bisector((p) => +p.date.slice(0, 4) + (+p.date.slice(4, 6) - 1) / 12).left(months, year) });
     svg.append("g").attr("class", "axis").attr("transform", "translate(0," + (H - C.b) + ")")
       .call(d3.axisBottom(x).ticks(7).tickFormat((i) => monthLabel(months[Math.max(0, Math.min(months.length - 1, Math.round(i)))]?.date || "")));
 
@@ -135,6 +136,7 @@
             ? "<div class=\"tip-subs\">" + item.subs.slice(0, 8).map((s) => "· " + s).join("<br>") + (item.subs.length > 8 ? "<br>· +" + (item.subs.length - 8) + " more" : "") + "</div>"
             : ""));
       }).on("mouseleave", hideTip);
+    addEventStrips(svg, x, M.t, H - M.b, { onTop: true, toScale: (year) => d3.bisector((p) => +p.date.slice(0, 4) + (+p.date.slice(4, 6) - 1) / 12).left(months, year) });
 
     const crosshair = svg.append("line")
       .attr("y1", M.t).attr("y2", H - M.b)
