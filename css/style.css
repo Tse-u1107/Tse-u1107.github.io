@@ -91,7 +91,7 @@ h1 {
 .site-intro .mock { margin: 0; max-width: 38ch; line-height: 1.5; }
 .stripe-help { position: relative; width: fit-content; margin: 0; color: var(--mut); font-size: 12px; white-space: nowrap; }
 .stripe-help summary { cursor: help; text-decoration: underline dotted; text-underline-offset: 3px; }
-.stripe-tooltip { position: absolute; z-index: 11; right: 0; top: calc(100% + 8px); width: min(330px, calc(100vw - 40px)); padding: 12px 14px; border: 1px solid var(--line); border-radius: 6px; background: var(--pan); color: var(--ink); box-shadow: 0 8px 24px rgba(0,0,0,.18); }
+.stripe-tooltip { position: absolute; z-index: 11; right: 0; top: calc(100% + 8px); box-sizing: border-box; width: 330px; min-width: 0; max-width: calc(100vw - 32px); padding: 12px 14px; border: 1px solid var(--line); border-radius: 6px; background: var(--pan); color: var(--ink); white-space: normal; overflow-wrap: anywhere; box-shadow: 0 8px 24px rgba(0,0,0,.18); }
 .stripe-tooltip p { margin: 0 0 6px; }
 .stripe-tooltip ul { margin: 0 0 6px; padding-left: 18px; }
 .stripe-tooltip p:last-child { margin-bottom: 0; }
