@@ -18,41 +18,37 @@
   </head>
   <body>
     <div class="wrap">
-      <div class="site-heading">
-        <h1>The Price of Progress</h1>
-        <button class="reset" id="themeToggle" type="button" aria-pressed="false">Dark mode</button>
+      <header class="site-header">
+        <div class="site-heading">
+          <h1>The Price of Progress</h1>
+          <div class="site-actions">
+            <button class="info-button" id="siteInfo" type="button" aria-label="About this project" aria-haspopup="dialog">ⓘ</button>
+            <button class="reset" id="themeToggle" type="button" aria-pressed="false">Dark mode</button>
+            <details class="stripe-help">
+              <summary>What do strips mean?</summary>
+              <div class="stripe-tooltip" role="note">
+                <p>Shaded bands mark selected economic events, including U.S. recessions:</p>
+                <ul><li>2001 recession — March–November 2001</li><li>Great Recession — December 2007–June 2009</li><li>COVID-19 recession — February–April 2020</li></ul>
+                <p>Other bands mark market shocks and milestones; hover a band for its name and dates.</p>
+              </div>
+            </details>
+          </div>
+        </div>
+      </header>
+      <div class="site-intro">
+        <p class="sub">
+          How corporate wealth, employment and wages have moved across American
+          sectors — and which technological and economic events sit alongside
+          those shifts.
+        </p>
+        <span class="mock">Treemap uses real Ken French 49-industry market-value shares. Labor lines use annual BLS CES data mapped to broad industries.</span>
       </div>
-      <p class="sub">
-        How corporate wealth, employment and wages have moved across American
-        sectors — and which technological and economic events sit alongside
-        those shifts.
-      </p>
-      <span class="mock"
-        >Treemap uses real Ken French 49-industry market-value shares. Labor
-        lines use annual BLS CES data mapped to broad industries.</span
-      >
 
-      <div class="intro" id="intro">
-        <div>
-          <b>1 · Where the value sits</b>
-          <p>
-            Monthly market-value estimates cover Ken French’s 49 industries.
-            Brush the lower strip to choose a date range; hover over the area
-            chart to update the treemap to that month. Use Industry filter to
-            move industries into or out of the gray “other” group.
-          </p>
-        </div>
-        <div>
-          <b>2 · What workers got</b>
-          <p>
-            Compare monthly BLS average hourly earnings by mapped industry,
-            including change since 2007 or the full trend. Section 3 compares
-            real hourly wages across percentiles; monthly employment is in
-            Section 6.
-          </p>
-        </div>
-        <button class="reset" id="go" type="button">Start exploring</button>
-      </div>
+      <dialog class="info-modal" id="infoModal" aria-labelledby="infoTitle">
+        <button class="info-close" id="infoClose" type="button" aria-label="Close information">×</button>
+        <h2 id="infoTitle"></h2>
+        <div id="infoBody"></div>
+      </dialog>
 
       <div class="views">
         <section class="pan pan-stock">

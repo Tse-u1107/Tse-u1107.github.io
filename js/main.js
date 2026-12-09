@@ -809,9 +809,40 @@ ${secs
     render();
     window.resetStockIndustries?.();
   };
-  $("go").onclick = () => {
-    $("intro").style.display = "none";
+  const infoModal = $("infoModal");
+  const infoTitle = $("infoTitle"), infoBody = $("infoBody");
+  const sectionInfo = {
+    "pan-stock": ["Where the value sits", "<p>Monthly Ken French estimates show market value across 49 industries. The treemap and stacked area chart show how that value is distributed, including changes over time.</p><p>Brush the lower timeline to choose a date range, hover or click the area chart to inspect a month, adjust Industries in detail, and use Industry filter to move industries into or out of the gray Other group.</p>"],
+    "pan-lives": ["What workers got", "<p>Monthly BLS average hourly earnings by mapped industry show how pay changed over time and how industries compare. The selected view can emphasize change since 2007 or the full trend.</p><p>Use the view controls and industry legend to change the comparison. Hover a line to inspect its values.</p>"],
+    "pan-everyone": ["Was it the same for everyone?", "<p>Annual real hourly wages compare workers from the 10th through 90th percentiles, showing whether wage growth reached workers across the distribution.</p><p>Use the view controls and percentile legend to focus the comparison; hover the lines to inspect values.</p>"],
+    "pan-outlook": ["Where lifestyle quality starts to break", "<p>This section puts market and wage trends beside household pressures: home prices relative to income, renter cost burdens, food insecurity, poverty, health, education and debt.</p><p>Compare the charts and headline findings across time. Hover chart marks where available for exact values; source notes explain definitions and breaks in the data.</p>"],
+    "pan-wealth": ["Who captured America’s growing wealth?", "<p>Federal Reserve wealth estimates compare the top 1% with the combined bottom 90%, with smaller charts for the bottom 50%, middle 40% and top 1%.</p><p>Compare the scale and growth over time. Hover the lines to inspect quarterly values.</p>"],
+    "supplementary-data": ["Supplementary data", "<p>Monthly BLS employment by broad industry adds workforce context to the wage and market-value sections.</p><p>Use the legend to focus on industries and hover the chart to inspect employment over time.</p>"]
   };
+  const openInfo = (title, body) => {
+    infoTitle.textContent = title;
+    infoBody.innerHTML = body;
+    infoModal.showModal();
+    $("infoClose").focus();
+  };
+  $("siteInfo").onclick = () => openInfo("About The Price of Progress", "<p>Explore how corporate market value, wages, employment, wealth and household well-being have changed across the United States.</p><p>Each section pairs findings with interactive charts. Information buttons explain what to look for and how to explore each view.</p>");
+  document.querySelectorAll(".pan > header").forEach((header) => {
+    const section = header.parentElement;
+    const copy = sectionInfo[Array.from(section.classList).find((name) => sectionInfo[name])];
+    if (!copy) return;
+    const button = document.createElement("button");
+    button.className = "info-button";
+    button.type = "button";
+    button.textContent = "ⓘ";
+    button.setAttribute("aria-label", "Information about " + copy[0]);
+    button.setAttribute("aria-haspopup", "dialog");
+    button.onclick = () => openInfo(copy[0], copy[1]);
+    header.insertBefore(button, header.querySelector("small"));
+  });
+  $("infoClose").onclick = () => infoModal.close();
+  infoModal.addEventListener("click", (e) => {
+    if (e.target === infoModal) infoModal.close();
+  });
 
   Promise.all([
     fetch(DOMINANCE_URL).then((r) => {

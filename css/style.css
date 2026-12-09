@@ -7,6 +7,7 @@
   --acc: #0b6b73;
   --hl: rgba(11, 107, 115, 0.14);
   --crosshair: #000;
+  --rest-color: #000000;
   box-sizing: border-box;
   padding-top: env(safe-area-inset-top, 0px);
   padding-bottom: env(safe-area-inset-bottom, 0px);
@@ -22,6 +23,7 @@
     --acc: #4cc2cb;
     --hl: rgba(76, 194, 203, 0.18);
     --crosshair: #fff;
+    --rest-color: #9ca3af;
   }
 }
 
@@ -34,6 +36,7 @@
   --acc: #4cc2cb;
   --hl: rgba(76, 194, 203, 0.18);
   --crosshair: #fff;
+  --rest-color: #9ca3af;
 }
 
 html {
@@ -58,16 +61,43 @@ body {
 }
 
 h1 {
+  display: flex;
+  align-items: center;
+  min-height: 38px;
   font: 700 clamp(26px, 4vw, 40px) / 1.1 "Newsreader", Georgia, serif;
-  margin: 0 0 6px;
+  margin: 0;
   letter-spacing: -0.01em;
 }
 
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  margin: -20px -16px 20px;
+  padding: 14px 16px 12px;
+  border-bottom: 1px solid var(--line);
+  background: var(--bg);
+}
 .site-heading {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 16px;
+}
+.site-actions { display: flex; align-items: center; gap: 8px; }
+.site-intro { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: 24px; margin-top: 12px; }
+.site-intro { padding: 28px 0 36px; }
+.site-intro .sub { max-width: 75ch; line-height: 1.6; }
+.site-intro .mock { margin: 0; max-width: 38ch; line-height: 1.5; }
+.stripe-help { position: relative; width: fit-content; margin: 0; color: var(--mut); font-size: 12px; white-space: nowrap; }
+.stripe-help summary { cursor: help; text-decoration: underline dotted; text-underline-offset: 3px; }
+.stripe-tooltip { position: absolute; z-index: 11; right: 0; top: calc(100% + 8px); width: min(330px, calc(100vw - 40px)); padding: 12px 14px; border: 1px solid var(--line); border-radius: 6px; background: var(--pan); color: var(--ink); box-shadow: 0 8px 24px rgba(0,0,0,.18); }
+.stripe-tooltip p { margin: 0 0 6px; }
+.stripe-tooltip ul { margin: 0 0 6px; padding-left: 18px; }
+.stripe-tooltip p:last-child { margin-bottom: 0; }
+@media (max-width: 700px) {
+  .site-intro { grid-template-columns: 1fr; gap: 8px; }
+  .site-intro .mock { max-width: none; }
 }
 
 h2 {
@@ -91,27 +121,30 @@ h2 {
   font-size: 12px;
 }
 
-.intro {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr) auto;
-  gap: 16px;
-  align-items: start;
-  margin: 16px 0;
-  padding: 14px 16px;
-  border-left: 4px solid var(--acc);
+.info-modal {
+  width: min(620px, calc(100% - 32px));
+  max-width: none;
+  margin: auto;
+  padding: 24px;
+  color: var(--ink);
+  border: 1px solid var(--line);
+  border-top: 4px solid var(--acc);
+  border-radius: 10px;
   background: var(--pan);
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.25);
 }
 
-.intro b {
-  display: block;
-  margin-bottom: 2px;
+.info-modal::backdrop {
+  background: rgba(5, 12, 20, 0.62);
+  backdrop-filter: blur(3px);
 }
 
-.intro p {
-  margin: 0;
-  color: var(--mut);
-  font-size: 13px;
-}
+.info-modal h2 { margin: 0 42px 12px 0; font-size: 21px; }
+.info-modal p { color: var(--mut); margin: 0 0 10px; }
+.info-modal p:last-child { margin-bottom: 0; }
+.info-modal ul { padding-left: 20px; color: var(--mut); }
+.info-close { position: absolute; top: 12px; right: 14px; border: 0; background: transparent; color: var(--mut); font-size: 26px; cursor: pointer; }
+.info-button { border: 1px solid var(--line); border-radius: 50%; width: 34px; height: 34px; padding: 0; background: var(--pan); color: var(--acc); font-weight: 700; cursor: pointer; }
 
 .bar {
   display: flex;
@@ -424,6 +457,7 @@ input[type="range"] {
   margin-bottom: 6px;
   flex-wrap: wrap;
 }
+.pan header .info-button { flex: 0 0 34px; margin-left: auto; }
 
 .pan header small {
   color: var(--mut);
@@ -541,10 +575,6 @@ th {
 }
 
 @media (max-width: 860px) {
-  .intro {
-    grid-template-columns: 1fr;
-  }
-
   .views {
     grid-template-columns: 1fr;
     grid-template-rows: none;

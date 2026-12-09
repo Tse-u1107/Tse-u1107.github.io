@@ -9,7 +9,7 @@
 
   const DATA_URL = "data/industry_dominance_49.json";
   const COLORS = ["#2f6fdb", "#d0457a", "#2a9d8f", "#8e5bd6", "#e07b1f", "#5f7087", "#4e9f3d", "#9a6b3a", "#b8860b", "#17a2b8", "#a34c4c", "#6b7280", "#2563eb", "#db2777", "#059669", "#7c3aed", "#ea580c", "#475569", "#65a30d", "#a16207", "#0891b2", "#be123c", "#4338ca", "#c026d3", "#0d9488", "#ca8a04", "#dc2626", "#0284c7", "#9333ea", "#16a34a", "#b45309", "#4f46e5", "#e11d48", "#0f766e", "#7e22ce", "#c2410c", "#1d4ed8", "#a21caf", "#15803d", "#92400e", "#0369a1", "#9f1239", "#5b21b6", "#b91c1c", "#047857", "#6d28d9", "#9a3412", "#1e40af", "#86198f"];
-  const OTHER_COLOR = "#9ca3af";
+  const REST_COLOR = "var(--rest-color)";
   // Ken French's 49th industry is literally coded "Other", so the synthetic
   // "everything not shown" bucket needs a key that can never collide with it.
   const REST = "__rest__";
@@ -18,6 +18,7 @@
   const C = { l: 56, r: 16, t: 8, b: 20 };
 
   let industries = [], months = [], detail = 8, monthIndex = 0, rangeStart = 0, rangeEnd = 0;
+  let pinnedMonth = null;
   const excludedIndustries = new Set();
   const $ = (id) => document.getElementById(id);
 
@@ -146,6 +147,11 @@
     const x = d3.scaleLinear([rangeStart, rangeEnd], [M.l, W - M.r]);
     const y = d3.scaleLinear([0, d3.max(rows, (d) => d.total)], [H - M.b, M.t]).nice();
     const stack = d3.stack().keys(keys)(rows);
+    const monthTip = (point) => "<b>" + monthLabel(point.date) + " · Market capitalization</b>" +
+      top.map((industry) => {
+        const value = point[industry.k] || 0;
+        return "<div><span style=\"color:" + industry.c + "\">●</span> " + industry.n + " · " + fmtT(value) + "</div>";
+      }).join("") + "<div>Total: " + fmtT(point.total) + "</div>";
 
     svg.append("g").attr("class", "grid").attr("transform", "translate(" + M.l + ",0)")
       .call(d3.axisLeft(y).ticks(5).tickSize(-(W - M.l - M.r)).tickFormat((v) => "$" + v + "T"));
@@ -156,49 +162,66 @@
 
     const area = d3.area().x((d) => x(d.data.index)).y0((d) => y(d[0])).y1((d) => y(d[1]));
     svg.selectAll(".stock-layer").data(stack).join("path").attr("class", "stock-layer").attr("d", area)
-      .attr("fill", (d) => (d.key === REST ? OTHER_COLOR : byKey.get(d.key).c))
+      .attr("fill", (d) => (d.key === REST ? REST_COLOR : byKey.get(d.key).c))
       .attr("opacity", (d) => (!active.size || active.has(d.key) ? 0.92 : 0.25))
       .style("cursor", (d) => (d.key === REST ? "default" : "pointer"))
-      .on("click", (e, d) => {
-        const industry = byKey.get(d.key);
-        if (!industry) return;
-        const chip = Array.from(document.querySelectorAll("#secChips .chip")).find((b) => b.title === industry.n);
-        if (chip) chip.click();
-      })
       .on("mousemove", function (e, d) {
-        const px = d3.pointer(e, this)[0];
-        const i = Math.max(0, Math.min(rows.length - 1, Math.round(x.invert(px)) - rangeStart));
-        const point = rows[i];
+        const px = d3.pointer(e, svg.node())[0];
+        const hoveredIndex = Math.max(rangeStart, Math.min(rangeEnd, Math.round(x.invert(px))));
+        const point = rows[(pinnedMonth === null ? hoveredIndex : pinnedMonth) - rangeStart];
         const item = byKey.get(d.key);
-        const v = point[d.key] || 0;
+        const value = point[d.key] || 0;
         showTip(e, "<b>" + (item ? item.n : "All other industries") + "</b> · " + monthLabel(point.date) +
-          "<br>" + fmtT(v) + " · " + ((v / point.total) * 100).toFixed(1) + "% of US equity market" +
+          "<br>" + fmtT(value) + " · " + ((value / point.total) * 100).toFixed(1) + "% of US equity market" +
           "<br>Total: " + fmtT(point.total) + (item && item.subs.length
             ? "<div class=\"tip-subs\">" + item.subs.slice(0, 8).map((s) => "· " + s).join("<br>") + (item.subs.length > 8 ? "<br>· +" + (item.subs.length - 8) + " more" : "") + "</div>"
             : ""));
-      }).on("mouseleave", hideTip);
+      })
+      .on("mouseleave", hideTip);
     addEventStrips(svg, x, M.t, H - M.b, { onTop: true, toScale: (year) => d3.bisector((p) => +p.date.slice(0, 4) + (+p.date.slice(4, 6) - 1) / 12).left(months, year) });
 
     const crosshair = svg.append("line")
       .attr("y1", M.t).attr("y2", H - M.b)
       .attr("stroke", "var(--crosshair)").attr("stroke-width", 1.5)
       .attr("stroke-dasharray", "3 3").attr("pointer-events", "none")
-      .attr("opacity", 0);
+      .attr("opacity", pinnedMonth === null ? 0 : 1);
+    if (pinnedMonth !== null) {
+      const pinnedX = x(Math.max(rangeStart, Math.min(rangeEnd, pinnedMonth)));
+      crosshair.attr("x1", pinnedX).attr("x2", pinnedX);
+    }
+    const updateMonth = (i) => {
+      monthIndex = i;
+      syncFilterOptions();
+      drawTree(selected());
+    };
     svg.on("mousemove.crosshair", (e) => {
+      if (pinnedMonth !== null) return;
       const px = d3.pointer(e, svg.node())[0];
       const i = Math.max(rangeStart, Math.min(rangeEnd, Math.round(x.invert(px))));
       const xPos = x(i);
       crosshair.attr("x1", xPos).attr("x2", xPos).attr("opacity", 1);
-      if (i !== monthIndex) {
-        monthIndex = i;
-        syncFilterOptions();
-        drawTree(selected());
+      if (!e.target.closest?.(".stock-layer")) showTip(e, monthTip(rows[i - rangeStart]));
+      if (i !== monthIndex) updateMonth(i);
+    }).on("click.pin", (e) => {
+      if (pinnedMonth !== null) {
+        pinnedMonth = null;
+        crosshair.attr("opacity", 0);
+        hideTip();
+        updateMonth(rangeEnd);
+        return;
       }
+      const px = d3.pointer(e, svg.node())[0];
+      pinnedMonth = Math.max(rangeStart, Math.min(rangeEnd, Math.round(x.invert(px))));
+      const xPos = x(pinnedMonth);
+      crosshair.attr("x1", xPos).attr("x2", xPos).attr("opacity", 1);
+      showTip(e, monthTip(rows[pinnedMonth - rangeStart]));
+      updateMonth(pinnedMonth);
     }).on("mouseleave.crosshair", () => {
-      crosshair.attr("opacity", 0);
-      monthIndex = rangeEnd;
-      syncFilterOptions();
-      drawTree(selected());
+      if (pinnedMonth === null) {
+        crosshair.attr("opacity", 0);
+        hideTip();
+        updateMonth(rangeEnd);
+      }
     });
   }
 
@@ -212,7 +235,7 @@
     const restOf = (src) => industries.reduce((sum, s) => sum + (chosen.has(s.k) ? 0 : src[s.k] || 0), 0);
     const other = restOf(sh);
     const nodes = top.map((s) => ({ s: s, v: sh[s.k] || 0 }));
-    if (other > 0) nodes.push({ s: { k: REST, n: "All other industries", s: "Rest", c: OTHER_COLOR, subs: [], rest: true }, v: other });
+    if (other > 0) nodes.push({ s: { k: REST, n: "All other industries", s: "Rest", c: REST_COLOR, subs: [], rest: true }, v: other });
     $("stockNote").textContent = monthLabel(point.date) + " · total ≈ $" + trillions.toFixed(1) + "T · " + top.length + " industries in detail + rest";
 
     const root = d3.hierarchy({ children: nodes }).sum((d) => d.v || 0).sort((a, b) => (a.data.s.rest ? 1 : 0) - (b.data.s.rest ? 1 : 0) || b.value - a.value);
