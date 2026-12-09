@@ -143,6 +143,11 @@ h2 {
 .info-modal p { color: var(--mut); margin: 0 0 10px; }
 .info-modal p:last-child { margin-bottom: 0; }
 .info-modal ul { padding-left: 20px; color: var(--mut); }
+.wheel-figure { margin: 18px 0 0; }
+.wheel-plot { position: relative; width: min(100%, 380px); margin: 0 auto; }
+.wheel-plot img { display: block; width: 100%; height: auto; }
+.wheel-marker { position: absolute; left: 55%; top: 26%; padding: 3px 7px; border: 2px solid var(--acc); border-radius: 999px; background: var(--pan); color: var(--ink); font-size: 11px; font-weight: 600; white-space: nowrap; box-shadow: 0 1px 5px rgba(0,0,0,.25); }
+.wheel-figure figcaption { margin-top: 8px; color: var(--mut); font-size: 12px; }
 .info-close { position: absolute; top: 12px; right: 14px; border: 0; background: transparent; color: var(--mut); font-size: 26px; cursor: pointer; }
 .info-button { border: 1px solid var(--line); border-radius: 50%; width: 34px; height: 34px; padding: 0; background: var(--pan); color: var(--acc); font-weight: 700; cursor: pointer; }
 
