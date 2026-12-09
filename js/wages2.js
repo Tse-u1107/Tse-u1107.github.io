@@ -461,7 +461,7 @@
               .map(
                 (v) =>
                   `<i style="background:${v.s.color}"></i>${v.s.name}: ${v.p.emp.toFixed(
-                    0
+                    2
                   )} million jobs`
               )
               .join("<br>")

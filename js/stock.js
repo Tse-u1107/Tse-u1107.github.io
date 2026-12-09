@@ -69,9 +69,9 @@
     renderCharts();
   };
 
-  function measure(svg) {
+  function measure(svg, minH = 240) {
     const r = svg.node().getBoundingClientRect();
-    return { W: Math.max(300, Math.round(r.width)), H: Math.max(240, Math.round(r.height)) };
+    return { W: Math.max(160, Math.round(r.width)), H: Math.max(minH, Math.round(r.height)) };
   }
 
   function showTip(e, html) {
@@ -126,7 +126,7 @@
 
   function drawArea(top) {
     const svg = d3.select("#stock-areaChart");
-    const { W, H } = measure(svg);
+    const { W, H } = measure(svg, 100);
     svg.attr("viewBox", "0 0 " + W + " " + H).selectAll("*").remove();
 
     const chosen = new Set(top.map((s) => s.k));
@@ -228,7 +228,7 @@
   function drawTree(top) {
     const point = current(), sh = point.shares, total = point.total, trillions = total / 1e6;
     const svg = d3.select("#stock-treeMap");
-    const { W, H } = measure(svg);
+    const { W, H } = measure(svg, 100);
     svg.attr("viewBox", "0 0 " + W + " " + H).selectAll("*").remove();
 
     const chosen = new Set(top.map((s) => s.k));
@@ -243,12 +243,9 @@
     d3.treemap().size([W, H]).paddingInner(2).round(true)(root);
 
     const active = activeCodes(new Set(top.map((s) => s.k)));
-    const g = svg.selectAll("g").data(root.leaves()).join("g")
-      .attr("transform", (d) => "translate(" + d.x0 + "," + d.y0 + ")").style("cursor", "pointer")
-      .on("click", (e, d) => {
-        const chip = Array.from(document.querySelectorAll("#secChips .chip")).find((b) => b.title === d.data.s.n);
-        if (chip) chip.click();
-      })
+    const g = svg.selectAll("g.stock-cell").data(root.leaves()).join("g")
+      .attr("class", "stock-cell")
+      .attr("transform", (d) => "translate(" + d.x0 + "," + d.y0 + ")")
       .on("mouseleave", hideTip).on("mousemove", (e, d) => {
         const s = d.data.s;
         const p = s.rest ? other : sh[s.k] || 0;
@@ -265,6 +262,29 @@
       t.append("text").attr("x", 6).attr("y", big ? 22 : 16).attr("fill", "#fff").attr("font-size", big ? 15 : 11).attr("font-weight", 600).attr("opacity", op).text(d.data.s.s);
       if (d.y1 - d.y0 > 36) t.append("text").attr("x", 6).attr("y", big ? 42 : 30).attr("fill", "#fff").attr("font-size", big ? 18 : 11).attr("font-weight", big ? 700 : 400).attr("opacity", op).text(pct.toFixed(1) + "%");
     });
+    const handles = [[0,0,"nwse-resize","nw"],[W/2,0,"ns-resize","n"],[W,0,"nesw-resize","ne"],[W,H/2,"ew-resize","e"],[W,H,"nwse-resize","se"],[W/2,H,"ns-resize","s"],[0,H,"nesw-resize","sw"],[0,H/2,"ew-resize","w"]];
+    const frame = svg.node(), styles = getComputedStyle(frame);
+    const drag = d3.drag().on("start", (event) => {
+      event.sourceEvent.stopPropagation();
+      const box = frame.getBoundingClientRect();
+      event.subject.start = {
+        x: event.sourceEvent.clientX, y: event.sourceEvent.clientY,
+        width: box.width, height: box.height,
+        left: parseFloat(styles.left), top: parseFloat(styles.top)
+      };
+    }).on("drag", (event, handle) => {
+      const start = event.subject.start;
+      const west = handle[3].includes("w"), north = handle[3].includes("n");
+      const dx = event.sourceEvent.clientX - start.x, dy = event.sourceEvent.clientY - start.y;
+      const width = Math.max(160, start.width + (west ? -dx : dx));
+      const height = Math.max(100, start.height + (north ? -dy : dy));
+      frame.style.width = width + "px"; frame.style.height = height + "px";
+      frame.style.left = (start.left + (west ? start.width - width : 0)) + "px";
+      frame.style.top = (start.top + (north ? start.height - height : 0)) + "px";
+    }).on("end", () => drawTree(selected()));
+    svg.append("g").attr("class", "treemap-handles").selectAll("circle").data(handles).join("circle")
+      .attr("cx", (d) => d[0]).attr("cy", (d) => d[1]).attr("r", 5)
+      .style("cursor", (d) => d[2]).call(drag);
   }
 
   function renderCharts() { if (!industries.length) return; syncFilterOptions(); const top = selected(); drawArea(top); drawTree(top); }
@@ -285,6 +305,10 @@
   if (chips && window.MutationObserver) {
     new MutationObserver(() => requestAnimationFrame(render)).observe(chips, { childList: true, subtree: true });
   }
+  const treeMap = $("stock-treeMap");
+  document.addEventListener("pointerdown", (event) => {
+    treeMap.classList.toggle("handles-hidden", !treeMap.contains(event.target));
+  });
 
   fetch(DATA_URL).then((r) => {
     if (!r.ok) throw new Error("Failed to load industry dominance data");

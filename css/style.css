@@ -140,6 +140,7 @@ h2 {
 }
 
 .info-modal h2 { margin: 0 42px 12px 0; font-size: 21px; }
+.info-modal h3 { margin: 16px 0 6px; font-size: 15px; }
 .info-modal p { color: var(--mut); margin: 0 0 10px; }
 .info-modal p:last-child { margin-bottom: 0; }
 .info-modal ul { padding-left: 20px; color: var(--mut); }
@@ -291,9 +292,12 @@ input[type="range"] {
   top: 20px;
   left: 64px;
   width: min(30%, 360px);
-  height: auto;
-  aspect-ratio: 2 / 1;
-  min-height: 0;
+  height: 180px;
+  min-width: 160px;
+  min-height: 100px;
+  max-width: 85%;
+  max-height: 90%;
+  overflow: visible;
   background: transparent;
   box-shadow: none;
 }
@@ -303,9 +307,10 @@ input[type="range"] {
     top: 18px;
     left: 52px;
     width: 44%;
-    height: auto;
   }
 }
+.treemap-handles circle { fill: var(--acc); stroke: #fff; stroke-width: 1.5px; vector-effect: non-scaling-stroke; }
+#stock-treeMap.handles-hidden .treemap-handles { opacity: 0; pointer-events: none; }
 /* 
 .stock-hcollate {
   display: grid;
@@ -337,6 +342,11 @@ input[type="range"] {
 .pan-outlook {
   grid-column: 1 / -1;
   grid-row: 4;
+}
+
+.supplementary-data {
+  width: 100%;
+  grid-column: 1 / -1;
 }
 
 .wealth-findings {
